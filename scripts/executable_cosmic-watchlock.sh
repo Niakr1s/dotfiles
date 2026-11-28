@@ -67,8 +67,8 @@ while true; do
         fi
       done
 
-      sleep 1
-      main_monitor_off
+      # We need to on/off monitor because simple "off" doesn't work on auto lock
+      sleep 1;  main_monitor_on; sleep 1; main_monitor_off
       last_off_time=$(date +%s)
 
     else

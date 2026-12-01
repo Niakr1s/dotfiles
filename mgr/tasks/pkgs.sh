@@ -103,6 +103,7 @@ PKGS=(
   python-huggingface-hub
   python-pywayland
   ncurses-devel
+  raylib-devel
 
   # archive
   unar zip unzip unrar lz4 7zip

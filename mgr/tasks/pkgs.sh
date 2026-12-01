@@ -124,6 +124,9 @@ PKGS=(
   cargo lldb
   ruby ruby-devel tk
 
+  # lsp
+  gopls
+
   # Fonts
   cascadia-mono-nf-fonts
   google-carlito-fonts  # Calibri replacement

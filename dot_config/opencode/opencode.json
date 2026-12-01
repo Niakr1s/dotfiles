@@ -15,19 +15,41 @@
       }
     }
   },
-  "model": "llama.cpp-local/Qwen3.6-35B-A3B",
+  "model": "llama.cpp-local/Qwen3.8-27B",
   "mcp": {
     "searxng": {
-      "type": "remote",
-      "url": "http://127.0.0.1:8001/servers/searxng/mcp"
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "mcp-searxng"
+      ],
+      "environment": {
+        "SEARXNG_URL": "http://searxng.localhost"
+      }
     },
     "time": {
-      "type": "remote",
-      "url": "http://127.0.0.1:8001/servers/time/mcp"
+      "type": "local",
+      "command": [
+        "uvx",
+        "mcp-server-time"
+      ]
+    },
+    "rand": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "mcp-rand"
+      ]
     },
     "zim": {
-      "type": "remote",
-      "url": "http://127.0.0.1:8001/servers/zim/mcp"
+      "type": "local",
+      "command": [
+        "uvx",
+        "openzim-mcp",
+        "/home/user/zim"
+      ]
     }
-  },
+  }
 }

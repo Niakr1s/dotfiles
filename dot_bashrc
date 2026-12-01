@@ -226,9 +226,11 @@ alias lat="ezaCmdTotal -la"
 
 # Fixes for pagers
 export LESS='-R'
-# export PAGER='less -R'
+export PAGER='less -R'
 export GIT_PAGER='less -R'
-export PAGER="vimpager"
+export MANPAGER="less -R --use-color -Dd+r -Du+b"
+export MANROFFOPT="-c"
+# export PAGER="vimpager"
 # export GIT_PAGER="vimpager"
 
 # FZF config

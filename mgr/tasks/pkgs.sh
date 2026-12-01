@@ -102,6 +102,7 @@ PKGS=(
   python-xlib
   python-huggingface-hub
   python-pywayland
+  ncurses-devel
 
   # archive
   unar zip unzip unrar lz4 7zip

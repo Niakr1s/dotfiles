@@ -12,15 +12,6 @@
         "Qwen3.8-27B": {
           "name": "Qwen3.8-27B"
         },
-        "Qwen3.6-35B-A3B": {
-          "name": "Qwen3.6-35B-A3B"
-        },
-        "Gemma4-26B-A4B": {
-          "name": "Gemma4-26B-A4B"
-        },
-        "Gemma4-E4B": {
-          "name": "Gemma4-E4B"
-        }
       }
     }
   },

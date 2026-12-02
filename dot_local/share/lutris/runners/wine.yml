@@ -2,8 +2,11 @@ system:
   env:
     ENABLE_VKBASALT: '0'
     LD_PRELOAD: /usr/$LIB/libgamemode.so.0
+    MESA_VK_DEVICE_SELECT: 10de:2786!
     UMU_RUNTIME_UPDATE: '0'
-  gpu: card0
+    __GLX_VENDOR_LIBRARY_NAME: nvidia
+    __NV_PRIME_RENDER_OFFLOAD: '1'
   mangohud: true
+  prefix_command: ''
 wine:
   version: ge-proton

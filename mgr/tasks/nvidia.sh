@@ -9,9 +9,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/helpers.sh"
 
 PKGS=(
+  # seems these doesn't need on cachyos
   # nvidia-open
   # nvidia-utils lib32-nvidia-utils
   # nvidia-settings
+
   cuda
 )
 

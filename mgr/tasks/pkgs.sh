@@ -18,10 +18,9 @@ PKGS=(
   git man-db
   wl-clipboard
 
-  compsize
-
+  ufw
   eza tree bat fd fzf ripgrep
-
+  compsize
   tmux
   imagemagick
   bottom nvtop

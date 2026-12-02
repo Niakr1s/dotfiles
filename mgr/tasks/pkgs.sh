@@ -54,6 +54,7 @@ PKGS=(
   kiwix-desktop kiwix-tools
   topgrade
   ffmpeg
+  xorg-xhost
 
   bubblewrap
   opencode

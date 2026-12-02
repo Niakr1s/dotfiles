@@ -10,4 +10,4 @@ system:
   prefix_command: ''
 wine:
   Graphics: wayland
-  version: ge-proton
+  version: proton-cachyos-slr

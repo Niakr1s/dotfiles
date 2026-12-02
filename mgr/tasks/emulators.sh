@@ -3,8 +3,8 @@
 ONLY_EMULATORS=true
 
 install_switch_emulators() {
-  echo "Installing ryujinx"
-  am -i ryujinx
+  # echo "Installing ryujinx"
+  # am -i ryujinx
 
   echo "Installing eden"
   echo "1" | am -i eden # choose '1) AMD64 (PGO)' variant

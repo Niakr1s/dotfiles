@@ -27,8 +27,8 @@ alias vim='nvim'
 bind 'set show-all-if-ambiguous on'
 
 # Setup CUDA
-export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
-export CUDACXX=/usr/local/cuda/bin/nvcc
+# export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+# export CUDACXX=/usr/local/cuda/bin/nvcc
 
 PATHS=(
   "$HOME/.asdf/shims"

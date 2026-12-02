@@ -9,9 +9,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/helpers.sh"
 
 PKGS=(
-  nvidia-open
-  nvidia-utils lib32-nvidia-utils
-  nvidia-settings
+  # nvidia-open
+  # nvidia-utils lib32-nvidia-utils
+  # nvidia-settings
   cuda
 )
 

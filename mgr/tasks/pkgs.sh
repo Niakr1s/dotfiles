@@ -73,9 +73,6 @@ PKGS=(
   # python libs
   python-pygments
 
-  # podman
-  podman crun podman-docker podman-compose podlet
-
   # prog
   asdf-vm
   rust

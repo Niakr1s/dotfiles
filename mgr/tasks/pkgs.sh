@@ -167,8 +167,8 @@ function post_install() {
   # echo "vm.overcommit_memory = 1" | sudo tee /etc/sysctl.d/99-vm-overcommit_memory.conf
   # sudo sysctl --system &>/dev/null
 
-  # enable syncthing
   systemctl --user enable --now syncthing.service
+  systemctl --user enable --now xhost-root.service
 
   # enable sshd
   sudo systemctl enable --now sshd.service

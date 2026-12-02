@@ -50,6 +50,8 @@ export PATH="$(
   echo "${PATHS[*]}"
 )"
 
+export GOPROXY="direct"
+
 export EDITOR="nvim"
 export VISUAL="nvim"
 

@@ -83,6 +83,7 @@ PKGS=(
 
   patchelf
   cmake make ninja
+  ccache
 
   # fonts
   noto-fonts

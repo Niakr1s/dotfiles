@@ -105,9 +105,6 @@ PKGS=(
   gamemode lib32-gamemode
   vkbasalt
 
-  # nvidia
-  nvidia-open nvidia-utils lib32-nvidia-utils nvidia-settings cuda
-
   # gui
   firefox
   gnome-disk-utility

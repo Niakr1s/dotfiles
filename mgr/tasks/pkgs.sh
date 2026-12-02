@@ -7,142 +7,119 @@ source "$SCRIPT_DIR/../lib/helpers.sh"
 
 set -o pipefail
 
-COPRS=(
-  oak443/clash-verge-rev
-  lizardbyte/stable
-  mecattaf/harnessRPM
-  niakr1s/copr
-  niakr1s/llama-cpp-cmpfix
-)
-
 PKG_URLS=(
   # "https://github.com/mops1k/plasma-keyboard-custom/releases/download/v6.7.90-custom-r47/kcm-plasma-keyboard-custom-6.7.90-1.fc44.x86_64.rpm|kcm-plasma-keyboard-custom"
   # "https://github.com/mops1k/plasma-keyboard-custom/releases/download/v6.7.90-custom-r47/plasma-keyboard-custom-6.7.90-1.fc44.x86_64.rpm|plasma-keyboard-custom"
 )
 
 PKGS=(
-  @multimedia
+  base-devel
+  bash-completion
+  git man-db
+  wl-clipboard
 
-  copr-cli
-  glow
-  borgbackup
-  yazi
-  bottom
-  tealdeer
-  btop
-  chezmoi
-  syncthing
-  neovim
-  git
-  fastfetch
-  bubblewrap
-  opencode
-  eza
-  tree bat fd fzf
-  mediainfo
+  compsize
+
+  eza tree bat fd fzf ripgrep
+
   tmux
-  zoxide
+  imagemagick
+  bottom nvtop
+  yazi
+  glow
   duf
   gdu
-  direnv
-  playerctl
   aria2
-  xclip
-  ripgrep
-  compsize
-  ImageMagick
-  yt-dlp
-  pandoc
+  borg python-pyfuse3
+  chezmoi fastfetch
+  nvim
+  fzf zoxide
+  lazygit
+  tealdeer
+  syncthing
+  mediainfo
+  direnv
   calc
   trash-cli
+  yt-dlp
   pax-utils # lddtree
-  lazygit
   hyperfine
-  xdg-terminal-exec
-  tdf
+  tdf tesseract-data-eng
   caddy mkcert
   scanmem # cheat engine alternative
   weechat
-  joystickwake # niakr1s/copr
-  python3-tmuxp
+  tmuxp
   wlopm
-  nvtop
   renameutils
-  fuse-sshfs
+  sshfs
   kiwix-desktop kiwix-tools
-  chafa timg
-  xrandr
-  vulkan-tools
-  iio-sensor-proxy
-  lisgd
   topgrade
+  ffmpeg
 
-  # services
-  Sunshine
-
-  # drivers
-  intel-media-driver
-
-  # codecs
-  libavcodec-freeworld
-  libva-utils
-
-  # libs
-  qt qt6-qtbase-devel qt6-qtbase-private-devel qt6-qtdeclarative-devel qt6-qtmultimedia-devel qt6-qtvirtualkeyboard-devel qt6-qtwayland-devel
-  kf6-kcoreaddons-devel kf6-ki18n-devel kf6-kcmutils-devel kf6-kconfig-devel kf6-kcrash-devel kf6-kglobalaccel-devel
-  libplasma-devel layer-shell-qt-devel
-  wayland-protocols-devel
-  openssl-devel
-  cairo
-  gtk4-layer-shell
-  libevdev libevdev-devel
-  python-pyudev
-  python-evdev
-  python-dbus-fast
-  python-xlib
-  python-huggingface-hub
-  python-pywayland
-  ncurses-devel
-  raylib-devel
+  bubblewrap
+  opencode
 
   # archive
-  unar zip unzip unrar lz4 7zip
+  unarchiver zip unzip unrar lz4 7zip
 
   # doc stuff
   ghostscript poppler poppler-data
-  djvulibre libgxps libspectre texlive
+  djvulibre libgxps libspectre texlive-basic
+
+  # codecs
+  gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
+  qt6-multimedia-ffmpeg
+
+  # python libs
+  python-pygments
+
+  # podman
+  podman crun podman-docker podman-compose podlet
 
   # prog
-  patchelf
-  gcc gcc-c++
-  cmake extra-cmake-modules
-  ninja make
-  bear # for generating compile_commands.json: bear -- mak
-  uv
-  golang
+  asdf-vm
   rust
-  luajit luarocks
-  nodejs npm deno
-  cargo lldb
-  ruby ruby-devel tk
+  go
+  npm
+  ruby
+  uv
 
-  # lsp
-  gopls
+  patchelf
+  cmake make ninja
 
-  # Fonts
-  cascadia-mono-nf-fonts
-  google-carlito-fonts  # Calibri replacement
-  gdouros-symbola-fonts # symbola fonts
+  # fonts
+  noto-fonts
+  noto-fonts-emoji
+  noto-fonts-cjk
+  ttf-liberation
+  ttf-dejavu
+  ttf-cascadia-code
 
-  # GUI
-  nautilus
+  # gpu
+  vulkan-tools
+  lib32-vulkan-icd-loader vulkan-icd-loader
+
+  # gaming
+  lutris umu-launcher
+  mangohud gamescope
+  gamemode lib32-gamemode
+  vkbasalt
+
+  # nvidia
+  nvidia-open nvidia-utils lib32-nvidia-utils nvidia-settings cuda
+
+  # gui
+  firefox
+  gnome-disk-utility
   kitty
+  mission-center
+  nautilus
   strawberry
   keepassxc
   qbittorrent
   sqlitebrowser
   remmina
-  HandBrake-gui
+  handbrake
   kid3
   mpv
   telegram-desktop
@@ -150,35 +127,10 @@ PKGS=(
   clash-verge-rev
   easyeffects
   kolourpaint
+  gameconqueror
   xreader
   cosmic-viewer
   gpu-screen-recorder-gtk
-  mission-center
-
-  # games
-  luanti # minecraft like
-
-  # games tools
-  steam lutris
-  mangohud gamemode gamemode.i686
-  vkBasalt
-  gameconqueror
-
-  # cosmic applets
-  cosmic-ext-applet-cosmic-nightlight
-  cosmic-ext-applet-scratchpad
-  cosmic-ext-applet-system-monitor
-)
-
-PKGS_REMOVE=(
-  elisa-player
-  dragon
-  zeal
-  zig # will be managed by asdf
-  okular
-  rhythmbox
-  nheko
-  gnome-system-monitor
 )
 
 AM_PKGS=(
@@ -214,11 +166,11 @@ CARGO_PKGS=(
 
 function post_install() {
   # enable lingering
-  loginctl enable-linger "$USER"
+  # loginctl enable-linger "$USER"
 
   # enable overcommit memory for virtual machines
-  echo "vm.overcommit_memory = 1" | sudo tee /etc/sysctl.d/99-vm-overcommit_memory.conf
-  sudo sysctl --system &>/dev/null
+  # echo "vm.overcommit_memory = 1" | sudo tee /etc/sysctl.d/99-vm-overcommit_memory.conf
+  # sudo sysctl --system &>/dev/null
 
   # enable syncthing
   systemctl --user enable --now syncthing.service
@@ -233,25 +185,10 @@ function post_install() {
   # fix alt+shift switch keyboard layouts in a file
   # /etc/X11/xorg.conf.d/00-keyboard.conf
   sudo localectl set-x11-keymap us pc105 "" ""
-
-  # update flatpak afterwards
-  flatpak update -y
-
-  log_info "Enabling polkit rule for cosmic-highlight-helper..."
-  sudo tee /etc/polkit-1/rules.d/49-cosmic-nightlight.rules <<EOF
-polkit.addRule(function(action, subject) {
-    if (action.id == "org.freedesktop.policykit.exec" &&
-        action.lookup("program") == "/usr/bin/cosmic-nightlight-helper" &&
-        subject.user == "$USER") {
-        return polkit.Result.YES;
-    }
-});
-EOF
 }
 
-copr_install "${COPRS[@]}"
+enable_chaotic_aur
 
-sudo dnf install -y ffmpeg --allowerasing # we install ffmpeg separatedly
 pkg_install "${PKGS[@]}"
 pkg_url_install "${PKG_URLS[@]}"
 

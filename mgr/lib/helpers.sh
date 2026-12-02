@@ -24,20 +24,38 @@ command_exists() {
   command -v "$1" &>/dev/null
 }
 
-# Install one or more APT packages
-copr_install() {
-  local coprs=("$@")
-  for copr in "${coprs[@]}"; do
-    log_info "Enabling copr: $copr"
-    sudo sudo dnf copr enable -y "$copr"
-  done
+enable_chaotic_aur() {
+  local pacman_conf="/etc/pacman.conf"
+
+  # Check if [chaotic-aur] already exists (ignoring commented-out lines)
+  if grep -qE '^\s*\[chaotic-aur\]' "$pacman_conf"; then
+    echo "Chaotic-AUR is already configured in $pacman_conf. Skipping setup."
+    return 0
+  fi
+
+  echo "Setting up Chaotic-AUR..."
+
+  # 1. Import and locally sign the primary key
+  sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com &&
+    sudo pacman-key --lsign-key 3056513887B78AEB || return 1
+
+  # 2. Install the keyring and mirrorlist packages
+  sudo pacman -U --noconfirm \
+    'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' \
+    'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst' || return 1
+
+  # 3. Append the repository to /etc/pacman.conf
+  printf '\n[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist\n' | sudo tee -a "$pacman_conf" >/dev/null
+
+  # 4. Sync repositories and update the system
+  sudo pacman -Syu
 }
 
 # Install one or more APT packages
 pkg_install() {
   local pkgs=("$@")
   log_info "Installing: ${pkgs[*]}"
-  sudo sudo dnf install -y "${pkgs[@]}"
+  sudo sudo pacman -S --noconfirm --needed "${pkgs[@]}"
 }
 
 # Download and install rpms
@@ -64,7 +82,7 @@ pkg_url_install() {
 pkg_remove() {
   local pkgs=("$@")
   log_info "Removing: ${pkgs[*]}"
-  sudo sudo dnf remove -y "${pkgs[@]}"
+  sudo sudo pacman -Rns --noconfirm "${pkgs[@]}"
 }
 
 flatpak_install() {
@@ -76,7 +94,7 @@ flatpak_install() {
   log_info "Installing: ${pkgs[*]}"
 
   for entry in "${pkgs[@]}"; do
-    IFS='|' read -r repo id overrides <<< "$entry"
+    IFS='|' read -r repo id overrides <<<"$entry"
     flatpak install -y "$repo" "$id"
     # shellcheck disable=SC2086
     [[ -n "$overrides" ]] && flatpak override --user $overrides "$id"
@@ -85,21 +103,20 @@ flatpak_install() {
 
 # Install a AM package
 am_install() {
-    command_exists am || {
-        curl -sSf https://raw.githubusercontent.com/ivan-hc/AM/main/AM-INSTALLER | sh -s -- -i am
-    }
+  command_exists am || {
+    curl -sSf https://raw.githubusercontent.com/ivan-hc/AM/main/AM-INSTALLER | sh -s -- -i am
+  }
 
-    local pkgs=("$@")
-    for pkg in "${pkgs[@]}"; do
-        if command_exists "$pkg"; then
-            log_info "Skipping AM package (exists): $pkg"
-        else
-            log_info "Installing AM package: $pkg"
-            am -i "$pkg"
-        fi
-    done
+  local pkgs=("$@")
+  for pkg in "${pkgs[@]}"; do
+    if command_exists "$pkg"; then
+      log_info "Skipping AM package (exists): $pkg"
+    else
+      log_info "Installing AM package: $pkg"
+      am -i "$pkg"
+    fi
+  done
 }
-
 
 # Install a Go package via go install
 #
@@ -157,7 +174,7 @@ go_install() {
 # Install a Cargo package
 cargo_install() {
   command_exists cargo || {
-    pkg_install cargo
+    pkg_install rust
   }
 
   local pkgs=("$@")

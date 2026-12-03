@@ -56,6 +56,7 @@ PKGS=(
   topgrade
   ffmpeg
   xorg-xhost
+  sunshine
 
   bubblewrap
   opencode

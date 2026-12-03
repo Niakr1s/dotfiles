@@ -35,3 +35,7 @@ log_info "Running 'locale-gen'"
 if ! sudo locale-gen ; then
   log_error "Command 'locale-gen' failed"
 fi
+
+
+log_info "Disabling alt+shift..."
+sudo localectl set-x11-keymap us pc105 "" ""

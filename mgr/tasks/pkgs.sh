@@ -59,6 +59,7 @@ PKGS=(
   xorg-xhost
   libinput-tools
   iio-sensor-proxy
+  apollo # sunshine alternative
 
   bubblewrap
   opencode
@@ -141,7 +142,6 @@ AM_PKGS=(
   lossless-cut
   crossmacro
   ventoy
-  sunshine
 )
 
 ASDF_PLUGINS=(

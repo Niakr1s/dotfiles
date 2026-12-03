@@ -9,10 +9,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/helpers.sh"
 
 PKGS=(
-  # seems these doesn't need on cachyos
-  # nvidia-open
-  # nvidia-utils lib32-nvidia-utils
-  # nvidia-settings
+  nvidia-open
+  nvidia-utils lib32-nvidia-utils
+  nvidia-settings
 
   cuda
   nccl
@@ -22,7 +21,7 @@ pkg_install "${PKGS[@]}"
 
 function container_toolkit_install() {
   pkg_install nvidia-container-toolkit
-  podman run --device nvidia.com/gpu=all --rm fedora:latest nvidia-smi
+  # podman run --device nvidia.com/gpu=all --rm fedora:latest nvidia-smi
 }
 
 install_nvidia_pstated() {

@@ -175,13 +175,16 @@ function post_install() {
   log_info "Changing shell to bash.."
   chsh -s /bin/bash
 
+  log_info "Enabling syncthing..."
   systemctl --user enable --now syncthing.service
+
+  log_info "Setting xhost-root..."
   systemctl --user enable --now xhost-root.service
 
   # this fixes obs studio video capture source selection
   systemctl --user restart pipewire wireplumber xdg-desktop-portal
 
-  # enable sshd
+  log_info "Enabling sshd..."
   sudo systemctl enable --now sshd.service
 
   # install python versions

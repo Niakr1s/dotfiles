@@ -30,7 +30,7 @@ sudo snapper -c root set-config \
   TIMELINE_LIMIT_YEARLY=0 \
   NUMBER_CLEANUP=yes \
   NUMBER_MIN_AGE=3600 \
-  NUMBER_LIMIT=8 \
+  NUMBER_LIMIT=50 \
   NUMBER_LIMIT_IMPORTANT=4
 
 log_info "snapper: creating current snapshot"

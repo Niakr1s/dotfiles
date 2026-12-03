@@ -104,7 +104,7 @@ PKGS=(
 
   # gaming
   lutris umu-launcher
-  cachyos-proton-slr
+  proton-cachyos-slr
   mangohud gamescope
   gamemode lib32-gamemode
   vkbasalt

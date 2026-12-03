@@ -15,6 +15,7 @@ PKGS=(
   # nvidia-settings
 
   cuda
+  nccl
 )
 
 pkg_install "${PKGS[@]}"

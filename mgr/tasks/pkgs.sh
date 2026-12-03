@@ -130,6 +130,7 @@ PKGS=(
   gameconqueror
   xreader
   cosmic-viewer
+  cosmic-osk
   gpu-screen-recorder-gtk
 )
 

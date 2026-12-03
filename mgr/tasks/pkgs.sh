@@ -18,6 +18,7 @@ PKGS=(
   bash-completion
   git man-db
   wl-clipboard
+  snixembed
 
   ufw
   eza tree bat fd fzf ripgrep

@@ -58,6 +58,7 @@ PKGS=(
   ffmpeg
   xorg-xhost
   sunshine
+  libinput-tools
 
   bubblewrap
   opencode

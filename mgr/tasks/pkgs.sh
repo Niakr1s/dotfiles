@@ -173,7 +173,7 @@ CARGO_PKGS=(
 
 function post_install() {
   log_info "Changing shell to bash.."
-  chsh -s /bin/bash
+  sudo chsh -s /bin/bash "$USER"
 
   log_info "Enabling syncthing..."
   systemctl --user enable --now syncthing.service

@@ -29,7 +29,7 @@ PKGS=(
   duf
   gdu
   aria2
-  borg python-pyfuse3
+  borg
   chezmoi fastfetch
   nvim
   fzf zoxide
@@ -72,6 +72,8 @@ PKGS=(
 
   # python libs
   python-pygments
+  python-pyfuse3
+  python-pyudev
 
   # prog
   asdf-vm

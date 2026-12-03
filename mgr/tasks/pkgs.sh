@@ -124,7 +124,7 @@ PKGS=(
   kid3
   mpv
   telegram-desktop
-  obs-studio
+  obs-studio-browser
   clash-verge-rev
   easyeffects
   kolourpaint
@@ -133,6 +133,10 @@ PKGS=(
   cosmic-viewer
   cosmic-osk
   gpu-screen-recorder-gtk
+)
+
+PKGS_REMOVE=(
+  obs-studio
 )
 
 AM_PKGS=(

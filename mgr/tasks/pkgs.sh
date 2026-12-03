@@ -59,6 +59,7 @@ PKGS=(
   xorg-xhost
   sunshine
   libinput-tools
+  iio-sensor-proxy
 
   bubblewrap
   opencode

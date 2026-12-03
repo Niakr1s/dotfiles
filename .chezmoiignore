@@ -4,4 +4,4 @@ mgr
 **/*.src.ini
 **/*.src.json
 bak/
-archinstall/user_*.json
+archinstall

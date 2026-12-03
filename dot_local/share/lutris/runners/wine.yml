@@ -10,4 +10,3 @@ system:
   prefix_command: ''
 wine:
   Graphics: wayland
-  version: ge-proton

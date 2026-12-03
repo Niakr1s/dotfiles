@@ -172,6 +172,9 @@ CARGO_PKGS=(
 )
 
 function post_install() {
+  log_info "Changing shell to bash.."
+  chsh -s /bin/bash
+
   systemctl --user enable --now syncthing.service
   systemctl --user enable --now xhost-root.service
 

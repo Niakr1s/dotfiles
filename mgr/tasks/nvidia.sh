@@ -59,6 +59,4 @@ EOF
 
 container_toolkit_install
 
-install_nvidia_pstated
-
 flatpak update

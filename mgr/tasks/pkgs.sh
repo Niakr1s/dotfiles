@@ -57,7 +57,6 @@ PKGS=(
   topgrade
   ffmpeg
   xorg-xhost
-  sunshine
   libinput-tools
   iio-sensor-proxy
 
@@ -126,15 +125,13 @@ PKGS=(
   kid3
   mpv
   telegram-desktop
-  obs-studio-browser
+  obs-studio
   clash-verge-rev
   easyeffects
   kolourpaint
   gameconqueror
   xreader
   cosmic-viewer
-  cosmic-osk
-  gpu-screen-recorder-gtk
 )
 
 PKGS_REMOVE=(
@@ -144,6 +141,7 @@ AM_PKGS=(
   lossless-cut
   crossmacro
   ventoy
+  sunshine
 )
 
 ASDF_PLUGINS=(

@@ -13,6 +13,7 @@ PKG_URLS=(
 )
 
 PKGS=(
+  devtools # pkgctl
   base-devel
   bash-completion
   git man-db

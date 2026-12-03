@@ -8,10 +8,10 @@
     url = "https://github.com/tmux-plugins/tpm"
     refreshPeriod = "24h"
 
-["rpmbuild"]
-    type = "git-repo"
-    url = "git@github.com:Niakr1s/copr.git"
-    refreshPeriod = "24h"
+# ["rpmbuild"]
+#     type = "git-repo"
+#     url = "git@github.com:Niakr1s/copr.git"
+#     refreshPeriod = "24h"
 
 [".config/nvim"]
     type = "git-repo"
@@ -26,4 +26,9 @@
 [".config/mpv"]
     type = "git-repo"
     url = "git@github.com:Niakr1s/mpv.git"
+    refreshPeriod = "1m"
+
+["archrepo"]
+    type = "git-repo"
+    url = "git@github.com:Niakr1s/archrepo.git"
     refreshPeriod = "1m"

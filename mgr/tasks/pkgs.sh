@@ -136,7 +136,6 @@ PKGS=(
 )
 
 PKGS_REMOVE=(
-  obs-studio
 )
 
 AM_PKGS=(

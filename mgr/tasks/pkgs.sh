@@ -165,7 +165,7 @@ CARGO_PKGS=(
 
 function post_install() {
   # enable lingering
-  # loginctl enable-linger "$USER"
+  loginctl enable-linger "$USER"
 
   # enable overcommit memory for virtual machines
   # echo "vm.overcommit_memory = 1" | sudo tee /etc/sysctl.d/99-vm-overcommit_memory.conf

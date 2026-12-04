@@ -56,8 +56,6 @@ AUR_HELPER="paru" # user paru, because yay can't create .SRCINFO by itself
 ensure_and_configure_aur_helper() {
   which $AUR_HELPER &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/$AUR_HELPER
 
-  # make makepkg to store packages next to pacman cache, so paccache will affect them too
-  sudo sed -i -E 's|^[#[:space:]]*PKGDEST=.*|PKGDEST=/var/cache/pacman/pkg/|' /etc/makepkg.conf
 }
 
 # Install one or more APT packages

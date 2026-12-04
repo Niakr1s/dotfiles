@@ -7,6 +7,9 @@ PKGS=(
   aur/lisgd
 )
 
+PKGBUILDS=(
+)
+
 PKGS_REMOVE=(
 )
 
@@ -26,6 +29,7 @@ ASDF_PLUGINS=(
 )
 
 pkg_install "${PKGS[@]}"
+pkgbuild_install "${PKGBUILDS[@]}"
 pkg_remove "${PKGS_REMOVE[@]}"
 flatpak_install "${FLATPAKS[@]}"
 go_install "${GO_PKGS[@]}"

@@ -139,6 +139,9 @@ PKGS=(
   cosmic-viewer
 )
 
+PKGBUILDS=(
+)
+
 PKGS_REMOVE=(
   snixembed
 )
@@ -181,6 +184,7 @@ function post_install() {
 }
 
 pkg_install "${PKGS[@]}"
+pkgbuild_install "${PKGBUILDS[@]}"
 pkg_remove "${PKGS_REMOVE[@]}"
 flatpak_install "${FLATPAKS[@]}"
 go_install "${GO_PKGS[@]}"

@@ -29,7 +29,7 @@ enable_chaotic_aur() {
 
   # Check if [chaotic-aur] already exists (ignoring commented-out lines)
   if grep -qE '^\s*\[chaotic-aur\]' "$pacman_conf"; then
-    echo "Chaotic-AUR is already configured in $pacman_conf. Skipping setup."
+    # echo "Chaotic-AUR is already configured in $pacman_conf. Skipping setup."
     return 0
   fi
 
@@ -53,9 +53,14 @@ enable_chaotic_aur() {
 
 # Install one or more APT packages
 pkg_install() {
+  enable_chaotic_aur
+
+  local args=("--noconfirm" "--needed")
+  which yay &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/yay
+
   local pkgs=("$@")
   log_info "Installing: ${pkgs[*]}"
-  sudo sudo pacman -S --noconfirm --needed "${pkgs[@]}"
+  yay -S "${args[@]}" "${pkgs[@]}"
 }
 
 # Download and install rpms

@@ -13,6 +13,7 @@ PKG_URLS=(
 )
 
 PKGS=(
+  pacman-contrib
   devtools # pkgctl
   base-devel
   bash-completion
@@ -55,14 +56,15 @@ PKGS=(
   renameutils
   sshfs
   kiwix-desktop kiwix-tools
-  topgrade
+  chaotic-aur/topgrade
   ffmpeg
   xorg-xhost
   libinput-tools
   iio-sensor-proxy
   jp2a
+  chaotic-aur/joystickwake
 
-  apollo # sunshine alternative
+  chaotic-aur/apollo # sunshine alternative
 
   bubblewrap
   opencode
@@ -84,7 +86,7 @@ PKGS=(
   python-pyudev
 
   # prog
-  asdf-vm
+  chaotic-aur/asdf-vm
   rust
   go
   npm
@@ -109,10 +111,10 @@ PKGS=(
 
   # gaming
   lutris umu-launcher
-  proton-cachyos-slr
+  chaotic-aur/proton-cachyos-slr
   mangohud gamescope
   gamemode lib32-gamemode
-  vkbasalt
+  chaotic-aur/vkbasalt
 
   # gui
   firefox
@@ -130,7 +132,7 @@ PKGS=(
   mpv
   telegram-desktop
   obs-studio
-  clash-verge-rev
+  chaotic-aur/clash-verge-rev
   easyeffects
   kolourpaint
   gameconqueror
@@ -193,11 +195,7 @@ function post_install() {
   uv python install 3.14
 }
 
-enable_chaotic_aur
-
 pkg_install "${PKGS[@]}"
-pkg_url_install "${PKG_URLS[@]}"
-
 pkg_remove "${PKGS_REMOVE[@]}"
 flatpak_install "${FLATPAKS[@]}"
 go_install "${GO_PKGS[@]}"

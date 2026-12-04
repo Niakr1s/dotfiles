@@ -175,21 +175,6 @@ CARGO_PKGS=(
 )
 
 function post_install() {
-  log_info "Changing shell to bash.."
-  sudo chsh -s /bin/bash "$USER"
-
-  log_info "Enabling syncthing..."
-  systemctl --user enable --now syncthing.service
-
-  log_info "Setting xhost-root..."
-  systemctl --user enable --now xhost-root.service
-
-  # this fixes obs studio video capture source selection
-  systemctl --user restart pipewire wireplumber xdg-desktop-portal
-
-  log_info "Enabling sshd..."
-  sudo systemctl enable --now sshd.service
-
   # install python versions
   uv python install 3.13
   uv python install 3.14

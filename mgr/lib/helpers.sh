@@ -219,3 +219,15 @@ add_sudoers_systemctl() {
   }
   echo "$rule" | sudo install -m 0440 -o root -g root /dev/stdin "$sudoers_file"
 }
+
+systemd_enable_system_unit() {
+  local unit="$1"
+  log_info "Enabling system unit: $unit"
+  sudo systemctl enable --now "$unit"
+}
+
+systemd_enable_user_unit() {
+  local unit="$1"
+  log_info "Enabling user unit: $unit"
+  systemctl --user enable --now "$unit"
+}

@@ -19,7 +19,6 @@ PKGS=(
   bash-completion
   git man-db
   wl-clipboard
-  snixembed
   rsync
 
   ufw
@@ -141,6 +140,7 @@ PKGS=(
 )
 
 PKGS_REMOVE=(
+  snixembed
 )
 
 AM_PKGS=(

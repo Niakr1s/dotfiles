@@ -34,7 +34,7 @@ PKGS=(
   aria2
   borg
   chezmoi fastfetch
-  nvim
+  neovim
   fzf zoxide
   lazygit
   tealdeer

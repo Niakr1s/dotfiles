@@ -73,7 +73,7 @@ pkg_install() {
 }
 
 pkgbuild_install() {
-  local args=("--noconfirm" "--needed" "--cleanafter")
+  local args=("--noconfirm" "--needed")
   ensure_and_configure_aur_helper
 
   for path in "$@"; do

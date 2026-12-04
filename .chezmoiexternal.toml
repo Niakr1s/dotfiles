@@ -28,7 +28,7 @@
     url = "git@github.com:Niakr1s/mpv.git"
     refreshPeriod = "1m"
 
-["archrepo"]
+["aur"]
     type = "git-repo"
-    url = "git@github.com:Niakr1s/archrepo.git"
+    url = "git@github.com:Niakr1s/aur.git"
     refreshPeriod = "1m"

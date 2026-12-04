@@ -8,8 +8,11 @@ nm_use_iwd() {
   sudo mkdir -p /etc/NetworkManager/conf.d
   printf "[device]\nwifi.backend=iwd\n" | sudo tee /etc/NetworkManager/conf.d/wifi_backend.conf >/dev/null
 
-  echo "Disabling standalone iwd and wpa_supplicant..."
-  sudo systemctl disable --now iwd.service wpa_supplicant.service 2>/dev/null
+  echo "Disabling standalone wpa_supplicant..."
+  sudo systemctl disable --now wpa_supplicant.service 2>/dev/null
+
+  echo "Enabling iwd..."
+  sudo systemctl enable --now iwd.service 2>/dev/null
 
   echo "Restarting NetworkManager..."
   sudo systemctl enable --now NetworkManager.service

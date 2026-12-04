@@ -65,12 +65,12 @@ pkg_install() {
   $AUR_HELPER -S "${args[@]}" "${pkgs[@]}"
 }
 
-aur_install() {
-  local args=("--noconfirm" "--needed")
+pkgbuild_install() {
+  local args=("--noconfirm" "--needed" "--cleanafter")
   which $AUR_HELPER &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/$AUR_HELPER
 
   for path in "$@"; do
-    log_info "aur_install: '$path'"
+    log_info "pkgbuild_install: '$path'"
     $AUR_HELPER -Bi "${args[@]}" "$path"
   done
 }

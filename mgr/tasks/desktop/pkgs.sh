@@ -7,7 +7,7 @@ PKGS=(
   aur/nvidia-pstated
 )
 
-AUR_PKGS=(
+PKGBUILDS=(
   "/home/user/aur/llama.cpp-cmpfix"
 )
 
@@ -30,7 +30,7 @@ ASDF_PLUGINS=(
 )
 
 pkg_install "${PKGS[@]}"
-aur_install "${AUR_PKGS[@]}"
+pkgbuild_install "${PKGBUILDS[@]}"
 pkg_remove "${PKGS_REMOVE[@]}"
 flatpak_install "${FLATPAKS[@]}"
 go_install "${GO_PKGS[@]}"

@@ -60,6 +60,8 @@ PKGS=(
   xorg-xhost
   libinput-tools
   iio-sensor-proxy
+  jp2a
+
   apollo # sunshine alternative
 
   bubblewrap

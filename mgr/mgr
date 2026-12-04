@@ -31,10 +31,12 @@ EOF
 run_task() {
   local name="$1"; shift
   local task_file="$TASKS_DIR/$name.sh"
+  local host_task_file="$TASKS_DIR/$HOSTNAME/$name.sh"
   [[ -f "$task_file" ]] || { echo "ERROR: unknown task '$name'" >&2; exit 1; }
   echo ""
   echo "==> running task: $name $*"
   "$task_file" "$@"
+  [[ -f "$host_task_file" ]] && "$host_task_file" "$@"
 }
 
 run_profile() {

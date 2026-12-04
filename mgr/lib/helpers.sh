@@ -51,16 +51,28 @@ enable_chaotic_aur() {
   sudo pacman -Syu
 }
 
+AUR_HELPER="paru" # user paru, because yay can't create .SRCINFO by itself
+
 # Install one or more APT packages
 pkg_install() {
   enable_chaotic_aur
 
   local args=("--noconfirm" "--needed")
-  which yay &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/yay
+  which $AUR_HELPER &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/$AUR_HELPER
 
   local pkgs=("$@")
   log_info "Installing: ${pkgs[*]}"
-  yay -S "${args[@]}" "${pkgs[@]}"
+  $AUR_HELPER -S "${args[@]}" "${pkgs[@]}"
+}
+
+aur_install() {
+  local args=("--noconfirm" "--needed")
+  which $AUR_HELPER &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/$AUR_HELPER
+
+  for path in "$@"; do
+    log_info "aur_install: '$path'"
+    $AUR_HELPER -Bi "${args[@]}" "$path"
+  done
 }
 
 # Download and install rpms

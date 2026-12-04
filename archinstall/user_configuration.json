@@ -78,7 +78,8 @@
         "git",
         "gnome-disk-utility",
         "rust",
-        "chezmoi"
+        "chezmoi",
+        "rsync"
     ],
     "pacman_config": {
         "color": true,

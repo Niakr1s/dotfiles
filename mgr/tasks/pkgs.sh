@@ -19,6 +19,7 @@ PKGS=(
   git man-db
   wl-clipboard
   snixembed
+  rsync
 
   ufw
   eza tree bat fd fzf ripgrep

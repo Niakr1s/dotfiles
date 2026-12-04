@@ -53,12 +53,19 @@ enable_chaotic_aur() {
 
 AUR_HELPER="paru" # user paru, because yay can't create .SRCINFO by itself
 
+ensure_and_configure_aur_helper() {
+  which $AUR_HELPER &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/$AUR_HELPER
+
+  # make makepkg to store packages next to pacman cache, so paccache will affect them too
+  sudo sed -i -E 's|^[#[:space:]]*PKGDEST=.*|PKGDEST=/var/cache/pacman/pkg/|' /etc/makepkg.conf
+}
+
 # Install one or more APT packages
 pkg_install() {
   enable_chaotic_aur
 
   local args=("--noconfirm" "--needed")
-  which $AUR_HELPER &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/$AUR_HELPER
+  ensure_and_configure_aur_helper
 
   local pkgs=("$@")
   log_info "Installing: ${pkgs[*]}"
@@ -67,7 +74,7 @@ pkg_install() {
 
 pkgbuild_install() {
   local args=("--noconfirm" "--needed" "--cleanafter")
-  which $AUR_HELPER &>/dev/null || sudo pacman -S "${args[@]}" chaotic-aur/$AUR_HELPER
+  ensure_and_configure_aur_helper
 
   for path in "$@"; do
     log_info "pkgbuild_install: '$path'"

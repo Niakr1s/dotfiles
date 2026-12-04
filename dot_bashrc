@@ -22,6 +22,7 @@ fi
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias vim='nvim'
+alias yay='paru'
 
 # Immediately display a list of all options under the command line while cycling
 bind 'set show-all-if-ambiguous on'

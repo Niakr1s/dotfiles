@@ -1,6 +1,6 @@
-# My archinstall configurations
+# archlinux install tips
 
-## Usage
+## archinstall
 
 ```bash
 archinstall \
@@ -11,3 +11,11 @@ archinstall \
 ```
 
 Don't forget to set hostname and partition layout before hitting 'install'.
+
+## Setting up wifi
+
+```bash
+iwctl device list
+iwctl station list
+iwctl station <NAME> connect <SSID>
+```

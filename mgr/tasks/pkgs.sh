@@ -96,6 +96,8 @@ PKGS=(
   cmake make ninja
   ccache
 
+  cmocka
+
   # fonts
   noto-fonts
   noto-fonts-emoji

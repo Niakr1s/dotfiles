@@ -94,6 +94,7 @@ PKGS=(
 
   patchelf
   cmake make ninja
+  cgdb # it works in tmux normally
   ccache
 
   cmocka

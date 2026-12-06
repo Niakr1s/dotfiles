@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib/helpers.sh"
+source "$SCRIPT_DIR/../lib.sh"
 
 # This will install the needed packages (note the "Windows 11" note below):
 pkg_install podman crun podman-docker podman-compose podlet podman-desktop

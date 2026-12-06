@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Enable/disable sleep & hibernation targets: $0 on|off
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib/helpers.sh"
+source "$SCRIPT_DIR/../lib.sh"
 
 ACTION="$1"
 

@@ -1,5 +1,4 @@
 #!/bin/bash
-# .helpers.sh – shared utilities for mgr scripts
 
 # Colors for logging
 GREEN='\033[0;32m'

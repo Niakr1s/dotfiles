@@ -2,7 +2,7 @@
 # Add the current user to all groups listed in GROUPS_TO_ADD.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib/helpers.sh"
+source "$SCRIPT_DIR/../lib.sh"
 
 GROUPS_TO_ADD=(
     sys

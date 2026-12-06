@@ -10,16 +10,16 @@
         "apiKey": "sk-no-key-required"
       },
       "models": {
-        "Qwen3.8-27B": {
-          "name": "Qwen3.8-27B"
+        "qwen-dense": {
+          "name": "qwen-dense"
         },
-        "Qwen4-35B-A3B": {
-          "name": "Qwen4-35B-A3"
+        "qwen-moe": {
+          "name": "qwen-moe"
         },
       }
     }
   },
-  "model": "llama.cpp-local/Qwen4-35B-A3B",
+  "model": "llama.cpp-local/qwen-moe",
   "mcp": {
     "searxng": {
       "type": "local",

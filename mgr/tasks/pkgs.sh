@@ -83,6 +83,7 @@ PKGS=(
   python-pygments
   python-pyfuse3
   python-pyudev
+  python-huggingface-hub
 
   # prog
   chaotic-aur/asdf-vm

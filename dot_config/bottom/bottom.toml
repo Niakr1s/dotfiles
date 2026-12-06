@@ -1,3 +1,4 @@
 [processes]
 default_memory_value = true
+default_sort = "Mem%"
 process_command = true

@@ -181,6 +181,10 @@ CARGO_PKGS=(
   cargo-update
 )
 
+UV_PKGS=(
+  comfy-cli
+)
+
 function post_install() {
   # install python versions
   uv python install 3.13
@@ -195,5 +199,6 @@ go_install "${GO_PKGS[@]}"
 cargo_install "${CARGO_PKGS[@]}"
 am_install "${AM_PKGS[@]}"
 asdf_install "${ASDF_PLUGINS[@]}"
+uv_install "${UV_PKGS[@]}"
 
 post_install

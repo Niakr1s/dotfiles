@@ -206,6 +206,16 @@ cargo_install() {
   done
 }
 
+uv_install() {
+  command_exists uv || pkg_install uv
+
+  local pkgs=("$@")
+  for pkg in "${pkgs[@]}"; do
+    log_info "Installing uv tool: $pkg"
+    uv tool install "$pkg"
+  done
+}
+
 asdf_install() {
   command_exists asdf || {
     pkg_install asdf

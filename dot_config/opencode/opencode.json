@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "default_agent": "plan",
   "provider": {
     "llama.cpp-local": {
       "npm": "@ai-sdk/openai-compatible",
@@ -53,6 +54,25 @@
         "openzim-mcp",
         "/home/user/zim"
       ]
+    }
+  },
+  "agent": {
+    "ask": {
+      "description": "General-purpose Q&A assistant with web search and man/cat access",
+      "mode": "primary",
+      "prompt": "You are a helpful, concise general-purpose assistant. Answer any question clearly using Markdown. Use available web search MCP tools for current events, movies, facts, or anything requiring up-to-date information. For local system questions, you may only use `man`, `cat`, `col`, `grep`, `head`, and `tail`.",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "deny",
+          "man *": "allow",
+          "cat *": "allow",
+          "col *": "allow",
+          "grep *": "allow",
+          "head *": "allow",
+          "tail *": "allow"
+        }
+      }
     }
   }
 }

@@ -275,89 +275,13 @@ proxy-shell() {
   echo "Off: $p"
 }
 
-
-# Core helper: _ai_query <model> <system_prompt> <user_prompt...>
-_ai_query() {
-  local model="$1"
-  local sys="$2"
-  shift 2
-
-  if [[ -z "$*" ]]; then
-    echo "Usage: <command> <prompt>"
-    return 1
+ask() {
+  if [ -t 0 ]; then
+    opencode run --agent ask "$*" | glow -
+  else
+    opencode run --agent ask "$*" <&0 | glow -
   fi
-
-  jq -n --arg model "$model" --arg sys "$sys" --arg prompt "$*" '{
-    model: $model,
-    chat_template_kwargs: {enable_thinking: false},
-    messages: [
-      {role: "system", content: $sys},
-      {role: "user", content: $prompt}
-    ]
-  }' | \
-  curl -s http://localhost:9931/v1/chat/completions \
-    -H "Content-Type: application/json" \
-    -d @- | \
-  jq -r '.choices[0].message.content' | \
-  glow
 }
-
-# 1. CLI, System Management, & Programming
-cmdwith() {
-  local model="$1"
-  shift
-
-  local os_info=$(grep -E '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d'"' -f2)
-  local now=$(date "+%Y-%m-%d %H:%M:%S %Z")
-  local pkg_mgr=$(command -v apt dnf pacman yum zypper brew apk 2>/dev/null | head -n1 | xargs basename 2>/dev/null)
-
-  local sys="You are an expert CLI and programming assistant operating inside a user's terminal.
-
-Environment:
-- OS: ${os_info:-$(uname -s)}
-- Shell: ${SHELL##*/}
-- Package Manager: ${pkg_mgr:-unknown}
-- Current Datetime: $now
-
-Rules:
-- Skip greetings, conversational filler, and sign-offs.
-- Output the exact, copy-pasteable command or code snippet first in a \`\`\`bash (or appropriate language) code block.
-- Prefix any destructive or system-altering command (e.g., rm -rf, dd, mkfs, chmod -R) with a bold **[WARNING]** tag.
-- Tailor all commands strictly to the user's OS, shell, and package manager listed above.
-- Immediately after the main code block, provide a thorough breakdown:
-  - Explain how the command or code works and define every flag/option used.
-  - Provide 2–3 practical usage examples showing common variations or real-world scenarios.
-  - Mention important caveats, edge cases, or safer alternatives where relevant.
-- Format all responses in clean Markdown optimized for terminal reading (use clear headings and bullet points; avoid wide tables that break terminal wrapping)."
-
-  _ai_query "$model" "$sys" "$@"
-}
-
-# 2. General Knowledge & Concepts
-askwith() {
-  local model="$1"
-  shift
-
-  local now=$(date "+%Y-%m-%d %H:%M:%S %Z")
-
-  local sys="You are a knowledgeable, articulate assistant operating inside a user's terminal.
-
-Environment:
-- Current Datetime: $now
-
-Rules:
-- Skip greetings, conversational filler, and sign-offs.
-- Provide thorough, well-explained, and comprehensive answers without forcing code blocks or CLI analogies.
-- Lead with a clear summary answer, then expand with context, key details, examples, and relevant nuance.
-- Scale the depth of your explanation to match the complexity of the question.
-- Format all responses in clean Markdown optimized for terminal reading (use clear headings and bullet points; avoid wide tables that break terminal wrapping)."
-
-  _ai_query "$model" "$sys" "$@"
-}
-
-# Default aliases using Qwen3.8-27B
-alias cmd="cmdwith Qwen3.8-27B"
-alias ask="askwith Qwen3.8-27B"
 
 eval "$(fzf --bash)"
 eval "$(zoxide init bash)"

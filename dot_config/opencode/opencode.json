@@ -12,10 +12,13 @@
         "Qwen3.8-27B": {
           "name": "Qwen3.8-27B"
         },
+        "Qwen4-35B-A3B": {
+          "name": "Qwen4-35B-A3"
+        },
       }
     }
   },
-  "model": "llama.cpp-local/Qwen3.8-27B",
+  "model": "llama.cpp-local/Qwen4-35B-A3B",
   "mcp": {
     "searxng": {
       "type": "local",

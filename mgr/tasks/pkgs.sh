@@ -91,7 +91,7 @@ PKGS=(
   go
   npm
   ruby
-  uv
+  uv python-pip
 
   patchelf
   cmake make ninja

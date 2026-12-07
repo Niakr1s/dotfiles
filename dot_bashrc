@@ -11,9 +11,9 @@ fi
 [[ $- != *i* ]] && return
 
 # in .zshrc / .bashrc, guarded for interactive shells only
-if command -v tmux >/dev/null && [[ -z "$TMUX" ]]; then
-    tmux new-session -A -s main   # -A = attach if "main" exists, else create
-fi
+# if command -v tmux >/dev/null && [[ -z "$TMUX" ]]; then
+#     tmux new-session -A -s main   # -A = attach if "main" exists, else create
+# fi
 
 if [ -f /usr/share/git/git-prompt.sh ]; then
     source /usr/share/git/git-prompt.sh

@@ -141,6 +141,7 @@ PKGS=(
   gameconqueror
   xreader
   nomacs
+  geany
 )
 
 PKGBUILDS=(

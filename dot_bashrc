@@ -282,5 +282,7 @@ ask() {
   fi
 }
 
+alias comfy-snap='comfy node save-snapshot --output ~/.config/comfy-cli/snapshot.json'
+
 eval "$(fzf --bash)"
 eval "$(zoxide init bash)"

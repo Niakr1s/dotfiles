@@ -140,7 +140,7 @@ PKGS=(
   kolourpaint
   gameconqueror
   xreader
-  cosmic-viewer
+  nomacs
 )
 
 PKGBUILDS=(
@@ -148,6 +148,7 @@ PKGBUILDS=(
 
 PKGS_REMOVE=(
   snixembed
+  cosmic-viewer
 )
 
 AM_PKGS=(

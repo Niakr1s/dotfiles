@@ -89,14 +89,8 @@ function txl() {
   fi
 }
 
-function txa() {
-  local session="$1"
-
-  # 1. Require a session name
-  if [ -z "$session" ]; then
-    echo "Usage: txa <session_name>"
-    return 1
-  fi
+function tx() {
+  local session="${1:-main}"
 
   _tmux_connect() {
     if [ -n "$TMUX" ]; then

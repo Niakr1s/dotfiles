@@ -143,6 +143,7 @@ PKGS=(
   nomacs
   geany
   libreoffice-fresh
+  remmina
 )
 
 PKGBUILDS=(

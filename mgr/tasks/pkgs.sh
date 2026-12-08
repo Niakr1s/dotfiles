@@ -142,6 +142,7 @@ PKGS=(
   xreader
   nomacs
   geany
+  libreoffice-fresh
 )
 
 PKGBUILDS=(

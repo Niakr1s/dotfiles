@@ -99,6 +99,7 @@ PKGS=(
   ccache
 
   cmocka
+  doctest
 
   # fonts
   noto-fonts

@@ -16,6 +16,7 @@ PKGS=(
   pacman-contrib
   devtools # pkgctl
   base-devel
+  man-pages
   bash-completion
   git man-db
   wl-clipboard

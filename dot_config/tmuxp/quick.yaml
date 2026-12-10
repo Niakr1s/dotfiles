@@ -1,0 +1,10 @@
+session_name: quick
+start_directory: ${HOME}
+windows:
+  - layout: even-horizontal
+    panes:
+      - shell_command:
+          -
+        focus: true
+      - shell_command:
+          -

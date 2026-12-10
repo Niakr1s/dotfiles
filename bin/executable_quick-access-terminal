@@ -5,5 +5,5 @@ FIND_STR="kitty-quick-access"
 if pgrep -f "$FIND_STR" >/dev/null; then
   pkill -f "$FIND_STR"
 else
-  kitten quick-access-terminal tmux new-session -A -s quick &
+  kitten quick-access-terminal tmuxp load --yes quick &
 fi

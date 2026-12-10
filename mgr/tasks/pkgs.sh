@@ -99,6 +99,10 @@ PKGS=(
   cgdb # it works in tmux normally
   ccache
 
+  # c/c++ libs
+  stb
+
+  # c/c++ testing libs
   cmocka
   doctest
 

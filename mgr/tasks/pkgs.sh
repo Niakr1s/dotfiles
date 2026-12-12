@@ -105,6 +105,7 @@ PKGS=(
   # c/c++ testing libs
   cmocka
   doctest
+  tokei # count lines of code
 
   # fonts
   noto-fonts

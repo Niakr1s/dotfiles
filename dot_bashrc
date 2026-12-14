@@ -4,7 +4,12 @@
 
 # Source global definitions
 if [ -f /etc/bashrc ]; then
-    . /etc/bashrc
+  . /etc/bashrc
+fi
+
+HOST_BASHRC="$HOME/.bashrc.d/$HOSTNAME.sh"
+if [[ -f "$HOST_BASHRC" ]]; then
+  . "$HOST_BASHRC"
 fi
 
 # If not running interactively, don't do anything
@@ -16,12 +21,12 @@ fi
 # fi
 
 if [ -f /usr/share/git/git-prompt.sh ]; then
-    source /usr/share/git/git-prompt.sh
-    export GIT_PS1_SHOWDIRTYSTATE=1
-    export GIT_PS1_SHOWUNTRACKEDFILES=1
-    export GIT_PS1_SHOWUPSTREAM="auto"
-    export GIT_PS1_SHOWCOLORHINTS=1
-    PROMPT_COMMAND='__git_ps1 "\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]" "\\\$ "'
+  source /usr/share/git/git-prompt.sh
+  export GIT_PS1_SHOWDIRTYSTATE=1
+  export GIT_PS1_SHOWUNTRACKEDFILES=1
+  export GIT_PS1_SHOWUPSTREAM="auto"
+  export GIT_PS1_SHOWCOLORHINTS=1
+  PROMPT_COMMAND='__git_ps1 "\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]" "\\\$ "'
 fi
 
 alias ls='ls --color=auto'
@@ -144,56 +149,6 @@ alias jctl="journalctl -p 3 -xb"
 alias ff="fastfetch"
 alias se="sudoedit"
 
-# Opencode (see https://github.com/didvc/opencode-bwrap/blob/master/opencode-bwrap)
-function __opencode_bwrap() {
-  local WORKSPACES=(
-    "$PWD"
-  )
-
-  local WORKSPACE_BINDS=()
-
-  echo "workspaces:"
-  for ws in "${WORKSPACES[@]}"; do
-    if [ -d "$ws" ] && [ "$(realpath -e -- "$ws")" != "$(realpath -e -- "$HOME")" ]; then
-      WORKSPACE_BINDS+=(--bind "$ws" "$ws")
-      echo "- $ws"
-    fi
-  done
-
-  bwrap \
-    --unshare-all \
-    --share-net \
-    --unshare-pid \
-    --die-with-parent \
-    --proc /proc \
-    --dev /dev \
-    --dev-bind-try /dev/input /dev/input \
-    --tmpfs /tmp \
-    --tmpfs /run \
-    --ro-bind /usr /usr \
-    --symlink usr/lib /lib \
-    --symlink usr/lib64 /lib64 \
-    --symlink usr/bin /bin \
-    --symlink usr/sbin /sbin \
-    --ro-bind /etc /etc \
-    --dir "$HOME" \
-    --setenv HOME "$HOME" \
-    --setenv PATH "$PATH" \
-    --setenv TMPDIR /tmp \
-    --bind "$HOME/.local/share/opencode" "$HOME/.local/share/opencode" \
-    --bind "$HOME/.config/opencode" "$HOME/.config/opencode" \
-    --bind "$HOME/.cache/opencode" "$HOME/.cache/opencode" \
-    --bind "$HOME/.local/state/opencode" "$HOME/.local/state/opencode" \
-    --ro-bind-try "$HOME/.ssh/known_hosts" "$HOME/.ssh/known_hosts" \
-    --ro-bind-try "$HOME/.ssh/config" "$HOME/.ssh/config" \
-    --ro-bind-try "$HOME/.ssh/authorized_keys" "$HOME/.ssh/authorized_keys" \
-    --ro-bind-try "$HOME/.ssh/id_rsa.pub" "$HOME/.ssh/id_rsa.pub" \
-    --ro-bind-try "$HOME/.ssh/id_ed25519.pub" "$HOME/.ssh/id_ed25519.pub" \
-    --ro-bind-try "$HOME/.ssh/id_ecdsa.pub" "$HOME/.ssh/id_ecdsa.pub" \
-    "${WORKSPACE_BINDS[@]}" \
-    opencode --standalone "$@"
-}
-
 # Chezmoi
 alias cz="chezmoi"
 alias cze="chezmoi edit"
@@ -238,49 +193,11 @@ export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git --exclude dosdev
 export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}' --walker-skip .git,node_modules,target,dosdevices,drive_c,.venv"
 export FZF_ALT_C_OPTS="--preview 'tree -C {}' --walker-skip .git,node_modules,target,dosdevices,drive_c,.venv"
 
-# Mount
-luksMountUmount() {
-  local uuid="$1"
-  local label="$2"
-  local mountDir="$HOME/drives/$label"
-
-  eval "$(
-    cat <<EOF
-${label}() {
-  sudo mkdir -p "${mountDir}"
-  sudo cryptsetup luksOpen /dev/disk/by-uuid/${uuid} "${label}"
-  sudo mount /dev/mapper/"${label}" "${mountDir}"
-}
-
-${label}u() {
-  sudo umount "${mountDir}"
-  sudo cryptsetup luksClose "${label}"
-}
-EOF
-  )"
-}
-
-luksMountUmount "5985a2f1-a9ab-4e9f-ae19-280685145e02" "hdd4"
-luksMountUmount "3b5448d2-3780-4cee-8529-caec12d1055e" "hdd20"
-luksMountUmount "fabfb454-6de2-412d-8bc7-b56a849c77c7" "hdd24"
-
-alias backup-etc="sudo borg create --progress $HOME/drives/hdd1/borg/etc::{now} /etc"
-alias backup-home="sudo borg create --progress $HOME/drives/hdd1/borg/home::{now} $HOME --exclude '$HOME/.config/rpcs3/dev_hdd0/game/*' --exclude '$HOME/drives' --exclude '$HOME/.local/share/libvirt/images' --exclude '$HOME/Videos' --exclude '$HOME/Downloads' --exclude '$HOME/Torrents' --exclude '$HOME/models'"
-alias backup-models="rsync -avP ~/models/ ~/drives/hdd1/models"
-
 proxy-shell() {
   local p="http://127.0.0.1:7897"
   echo "On: $p"
   http_proxy="$p" https_proxy="$p" HTTP_PROXY="$p" HTTPS_PROXY="$p" $SHELL
   echo "Off: $p"
-}
-
-ask() {
-  if [ -t 0 ]; then
-    opencode run --agent ask "$*" | glow -
-  else
-    opencode run --agent ask "$*" <&0 | glow -
-  fi
 }
 
 alias comfy-snap='comfy node save-snapshot --output ~/.config/comfy-cli/snapshot.json'

@@ -1,6 +1,49 @@
-alias backup-etc="sudo borg create --progress $HOME/drives/hdd1/borg/etc::{now} /etc"
-alias backup-home="sudo borg create --progress $HOME/drives/hdd1/borg/home::{now} $HOME --exclude '$HOME/.config/rpcs3/dev_hdd0/game/*' --exclude '$HOME/drives' --exclude '$HOME/.local/share/libvirt/images' --exclude '$HOME/Videos' --exclude '$HOME/Downloads' --exclude '$HOME/Torrents' --exclude '$HOME/models'"
-alias backup-models="rsync -avP ~/models/ ~/drives/hdd1/models"
+_borg_compact() {
+  echo "Compacting repository to free disk space..."
+  sudo borg compact --progress "$repo"
+}
+
+backup-etc() {
+  local repo="$HOME/drives/hdd1/borg/etc"
+  sudo borg create \
+    --progress \
+    --stats \
+    --compression zstd,3 \
+    "$repo::{now}" \
+    "/etc" ||
+    return 1
+
+  _borg_compact "$repo"
+}
+
+backup-home() {
+  local repo="$HOME/drives/hdd1/borg/home"
+
+  echo "Creating backup..."
+  sudo borg create \
+    --progress \
+    --stats \
+    --compression zstd,3 \
+    "$repo::{now}" \
+    "$HOME" \
+    --exclude "$HOME/Videos" \
+    --exclude "$HOME/Downloads" \
+    --exclude "$HOME/Torrents" \
+    --exclude "$HOME/drives" \
+    --exclude "$HOME/.config/rpcs3/dev_hdd0/game" \
+    --exclude "$HOME/.local/share/libvirt/images" \
+    --exclude "$HOME/models" ||
+    return 1
+
+  _borg_compact "$repo"
+}
+
+backup-models() {
+  rsync \
+    -avP \
+    "$HOME/models/" \
+    "$HOME/drives/hdd1/models"
+}
 
 # Mount
 luksMountUmount() {

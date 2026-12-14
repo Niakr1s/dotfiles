@@ -21,6 +21,7 @@ PKGS=(
   git man-db
   wl-clipboard
   rsync
+  duperemove
 
   ufw
   eza tree bat fd fzf ripgrep

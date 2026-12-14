@@ -2,11 +2,6 @@
 # ~/.bashrc
 #
 
-# Source global definitions
-if [ -f /etc/bashrc ]; then
-  . /etc/bashrc
-fi
-
 HOST_BASHRC="$HOME/.bashrc.d/$HOSTNAME.sh"
 if [[ -f "$HOST_BASHRC" ]]; then
   . "$HOST_BASHRC"

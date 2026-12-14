@@ -1,0 +1,11 @@
+[Unit]
+Description=Deduplicate selected home directories
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+ExecStartPre=/usr/bin/mkdir -p %h/.cache/duperemove
+ExecStartPre=-/usr/bin/find %h/prefixes -type f ! -readable -exec chmod u+rw {} +
+ExecStart=-/usr/bin/duperemove -rdh --hashfile=%h/.cache/duperemove/steam-compat.hash %h/.local/share/Steam/compatibilitytools.d
+ExecStart=-/usr/bin/duperemove -rdh --hashfile=%h/.cache/duperemove/prefixes.hash %h/prefixes

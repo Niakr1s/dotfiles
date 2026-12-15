@@ -64,6 +64,7 @@ PKGS=(
   iio-sensor-proxy
   jp2a
   chaotic-aur/joystickwake
+  inotify-tools
 
   chaotic-aur/apollo # sunshine alternative
 

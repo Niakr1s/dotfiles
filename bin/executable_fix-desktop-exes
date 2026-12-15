@@ -1,12 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WATCH_DIR="$HOME/Desktop/Games"
-[[ -d "$WATCH_DIR" ]] || exit 0
+WATCH_DIR="$HOME/Desktop"
+mkdir -p "$WATCH_DIR"
 
-find "$WATCH_DIR" -type l -print0 | while IFS= read -r -d '' link; do
-    if target="$(realpath -e "$link" 2>/dev/null)" && [[ -f "$target" && -x "$target" ]]; then
-        chmod -x "$target"
-        echo "Stripped +x from: $target"
-    fi
+strip_exec() {
+  local link="$1"
+  local target
+  if [[ -L "$link" ]] && target="$(realpath -e "$link" 2>/dev/null)" && [[ -f "$target" && "${target,,}" == *.exe && -x "$target" ]]; then
+    chmod -x "$target"
+    echo "Stripped +x from: $target"
+  fi
+}
+
+# Initial pass for existing symlinks
+while IFS= read -r -d '' link; do
+  strip_exec "$link"
+done < <(find "$WATCH_DIR" -type l -print0)
+
+# Watch recursively for new symlinks or newly created subfolders
+inotifywait -m -r -e create -e moved_to --format '%w%f' "$WATCH_DIR" | while IFS= read -r path; do
+  if [[ -d "$path" ]]; then
+    while IFS= read -r -d '' link; do
+      strip_exec "$link"
+    done < <(find "$path" -type l -print0)
+  else
+    strip_exec "$path"
+  fi
 done

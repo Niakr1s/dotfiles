@@ -1,6 +1,11 @@
 [Unit]
-Description=Remove executable bit from targets of Desktop game symlinks
+Description=Recursively watch ~/Desktop/Games and remove +x from symlink targets
 
 [Service]
-Type=oneshot
+Type=simple
 ExecStart=%h/bin/fix-desktop-exes
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

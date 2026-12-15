@@ -121,7 +121,7 @@ PKGS=(
   lib32-vulkan-icd-loader vulkan-icd-loader
 
   # gaming
-  lutris umu-launcher
+  umu-launcher
   chaotic-aur/proton-cachyos-slr
   mangohud gamescope
   gamemode lib32-gamemode
@@ -160,6 +160,7 @@ PKGBUILDS=(
 PKGS_REMOVE=(
   snixembed
   cosmic-viewer
+  lutris
 )
 
 AM_PKGS=(

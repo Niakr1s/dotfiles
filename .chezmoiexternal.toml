@@ -3,6 +3,11 @@
   url = "https://github.com/boydaihungst/mediainfo.yazi"
   refreshPeriod = "24h"
 
+[".config/yazi/plugins/whoosh.yazi"]
+  type = "git-repo"
+  url = "https://github.com/WhoSowSee/whoosh.yazi.git"
+  refreshPeriod = "24h"
+
 [".tmux/plugins/tpm"]
     type = "git-repo"
     url = "https://github.com/tmux-plugins/tpm"

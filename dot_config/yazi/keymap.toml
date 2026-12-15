@@ -27,3 +27,44 @@ desc = "Maximize or restore the preview pane"
 on   = [ "M" ]
 run  = "plugin mediainfo -- toggle-metadata"
 desc = "Toggle media preview metadata"
+
+# --- BOOKMARKS ---
+# Direct fuzzy search access
+[[mgr.prepend_keymap]]
+on = "U"
+run = "plugin whoosh jump_by_fzf"
+desc = "Search for bookmarks"
+
+# Direct fuzzy search access
+[[mgr.prepend_keymap]]
+on = [ "u", "<Space>" ]
+run = "plugin whoosh jump_by_fzf"
+desc = "Search for bookmarks"
+
+# Basic bookmark operations
+[[mgr.prepend_keymap]]
+on = [ "u", "a" ]
+run = "plugin whoosh save"
+desc = "Add bookmark"
+
+# Temporary bookmarks
+[[mgr.prepend_keymap]]
+on = [ "u", "t" ]
+run = "plugin whoosh save_temp"
+desc = "Add temporary bookmark"
+
+[[mgr.prepend_keymap]]
+on = [ "u", "d" ]
+run = "plugin whoosh delete_by_fzf"
+desc = "Delete user bookmarks"
+
+[[mgr.prepend_keymap]]
+on = [ "u", "D" ]
+run = "plugin whoosh delete_all"
+desc = "Delete all user bookmarks"
+
+# Rename bookmarks
+[[mgr.prepend_keymap]]
+on = [ "u", "r" ]
+run = "plugin whoosh rename_by_fzf"
+desc = "Rename bookmark"

@@ -97,6 +97,7 @@ fi
 export WINEPREFIX="${WINEPREFIX:-$HOME/prefixes/DEFAULT}"
 export PROTONPATH="${PROTONPATH:-GE-Proton}"
 export UMU_RUNTIME_UPDATE="${UMU_RUNTIME_UPDATE:-0}"
+export MANGOHUD=1
 
 # nvidia stuff
 if [[ "$HOSTNAME" == "desktop" ]]; then

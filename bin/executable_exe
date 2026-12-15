@@ -1,8 +1,97 @@
 #!/usr/bin/env bash
 
-EXE_PATH="$(realpath "$1")"; shift
-EXE_NAME="$(basename "${EXE_PATH%.*}")"
+DRY_RUN=0
+EXE_INPUT=""
+GAME_ARGS=()
+
+show_help() {
+  cat << EOF
+Usage: $(basename "$0") [OPTIONS] <path-to-exe> [-- GAME_ARGS...]
+
+Launch a Windows executable via umu-run using Proton and prefix rules from ~/.config/prefixes.
+
+Options:
+  -n, --dry-run    Print resolved paths, environment, and command without launching
+  -h, --help       Show this help message and exit
+
+Examples:
+  $(basename "$0") Balatro.exe
+  $(basename "$0") --dry-run ~/Desktop/Games/Classic/HOMM3.exe
+  $(basename "$0") game.exe -- -windowed -dx11
+EOF
+}
+
+while (( $# > 0 )); do
+  case "$1" in
+    -h|--help)
+      show_help
+      exit 0
+      ;;
+    -n|--dry-run)
+      DRY_RUN=1
+      shift
+      ;;
+    --)
+      shift
+      GAME_ARGS+=("$@")
+      break
+      ;;
+    -*)
+      echo "Unknown option: $1" >&2
+      echo "Run '$(basename "$0") --help' for usage." >&2
+      exit 1
+      ;;
+    *)
+      if [[ -z "$EXE_INPUT" ]]; then
+        EXE_INPUT="$1"
+        shift
+      else
+        echo "Unexpected argument '$1'. Put game arguments after '--'." >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+
+if [[ -z "$EXE_INPUT" ]]; then
+  show_help >&2
+  exit 1
+fi
+
+if [[ ! -e "$EXE_INPUT" ]]; then
+  echo "Error: File not found: $EXE_INPUT" >&2
+  exit 1
+fi
+
+EXE_PATH="$(realpath "$EXE_INPUT")"
+EXE_BASE="$(basename "$EXE_PATH")"
+EXE_NAME="${EXE_BASE%.*}"
 cd "$(dirname "$EXE_PATH")" || exit 1
+
+PREFIX_CFG="$HOME/.config/prefixes"
+
+# Check ~/.config/prefixes only if WINEPREFIX wasn't explicitly passed in the environment
+if [[ -z "${WINEPREFIX:-}" && -f "$PREFIX_CFG" ]]; then
+  while IFS='=' read -r key val || [[ -n "$key" ]]; do
+    # Skip empty lines and comments
+    [[ -z "${key//[[:space:]]/}" || "$key" =~ ^[[:space:]]*# ]] && continue
+
+    # Trim leading/trailing whitespace around key and value
+    key="${key#"${key%%[![:space:]]*}"}"
+    key="${key%"${key##*[![:space:]]}"}"
+    val="${val#"${val%%[![:space:]]*}"}"
+    val="${val%"${val##*[![:space:]]}"}"
+
+    # Expand leading ~ in the prefix path
+    val="${val/#\~/$HOME}"
+
+    # Match either full path or executable filename (case-insensitive)
+    if [[ "${EXE_PATH,,}" == "${key,,}" || "${EXE_BASE,,}" == "${key,,}" ]]; then
+      WINEPREFIX="$val"
+      break
+    fi
+  done < "$PREFIX_CFG"
+fi
 
 # essential env vars
 export WINEPREFIX="${WINEPREFIX:-$HOME/prefixes/DEFAULT}"
@@ -21,6 +110,10 @@ echo_env() {
   echo "=== $(date) ==="
   echo "PWD: $(pwd)"
   echo "EXE: $EXE_PATH"
+  echo "ARGS: ${GAME_ARGS[*]}"
+  echo "PREFIX_CFG $PREFIX_CFG"
+
+  echo ""
   echo "WINEPREFIX: $WINEPREFIX"
   echo "PROTONPATH: $PROTONPATH"
   echo "UMU_RUNTIME_UPDATE: $UMU_RUNTIME_UPDATE"
@@ -28,11 +121,19 @@ echo_env() {
 }
 
 echo_env
+
+if (( DRY_RUN )); then
+  printf '[DRY RUN] Would execute: umu-run %q' "$EXE_PATH"
+  (( ${#GAME_ARGS[@]} > 0 )) && printf ' %q' "${GAME_ARGS[@]}"
+  printf '\n'
+  exit 0
+fi
+
 LOG_DIR="/tmp/exe"
 LOG_FILE="$LOG_DIR/$EXE_NAME.log"
 mkdir -p "$LOG_DIR"
 echo "Logging to $LOG_FILE"
-exec >"$LOG_DIR/$EXE_NAME.log" 2>&1
+exec >"$LOG_FILE" 2>&1
 echo_env
 
-exec umu-run "$EXE_PATH" "$@"
+exec umu-run "$EXE_PATH" "${GAME_ARGS[@]}"

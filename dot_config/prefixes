@@ -1,0 +1,8 @@
+# Match by executable filename (case-insensitive)
+# Balatro.exe = ~/prefixes/balatro
+
+# Or match by folder/full path if two games share a generic name like Launcher.exe
+# /Games/Native/HoMM3/HD_Launcher.exe = ~/prefixes/homm3
+
+Battle.net.exe = ~/prefixes/battlenet
+Battle.net Launcher.exe = ~/prefixes/battlenet

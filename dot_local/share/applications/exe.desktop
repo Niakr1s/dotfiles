@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Proton (umu-run)
+Exec=/home/user/bin/exe %f
+MimeType=application/x-msdownload;application/x-ms-dos-executable;application/x-msdos-program;application/x-dosexec;application/vnd.microsoft.portable-executable;
+NoDisplay=false
+Terminal=false

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WATCH_DIR="$HOME/Desktop/Games"
+[[ -d "$WATCH_DIR" ]] || exit 0
+
+find "$WATCH_DIR" -type l -print0 | while IFS= read -r -d '' link; do
+    if target="$(realpath -e "$link" 2>/dev/null)" && [[ -f "$target" && -x "$target" ]]; then
+        chmod -x "$target"
+        echo "Stripped +x from: $target"
+    fi
+done

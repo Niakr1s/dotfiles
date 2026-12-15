@@ -1,0 +1,11 @@
+[Unit]
+Description=Watch ~/Desktop/Games for new game symlinks
+
+[Path]
+PathModified=%h/Desktop/Games
+PathModified=%h/Desktop/Games/Active
+PathModified=%h/Desktop/Games/Addictive
+PathModified=%h/Desktop/Games/Classic
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Remove executable bit from targets of Desktop game symlinks
+
+[Service]
+Type=oneshot
+ExecStart=%h/bin/fix-desktop-exes

@@ -29,20 +29,40 @@ Header:children_add(function()
 end, 500, Header.LEFT)
 
 -- --- WHOOSH CONFIG ---
-local function bookmark(path)
-	return { tag = path, path = path }
+local function url_decode(str)
+	return (str:gsub("%%(%x%x)", function(hex)
+		return string.char(tonumber(hex, 16))
+	end))
 end
 
-local bookmarks = {
-	bookmark("~/Downloads"),
-	bookmark("~/Torrents"),
-	bookmark("~/Videos"),
-	bookmark("~/Pictures"),
-	bookmark("~/Notes"),
-	bookmark("~/drives"),
-	bookmark("~/.config"),
-	bookmark("~/.local/share"),
-}
+local function load_gtk_bookmarks()
+	local bookmarks = {}
+	local home = os.getenv("HOME") or ""
+	local file = io.open(home .. "/.config/gtk-3.0/bookmarks", "r")
+
+	if not file then
+		return bookmarks
+	end
+
+	for line in file:lines() do
+		-- Match "file:///some/path" and an optional custom label after the first space
+		local uri, label = line:match("^file://([^%s]+)%s*(.*)$")
+		if uri then
+			local path = url_decode(uri)
+			-- Replace /home/user with ~ for cleaner display (optional)
+			local short_path = path:gsub("^" .. home, "~")
+			-- Use the GTK custom label if present, otherwise fall back to the path
+			local tag = (label and label ~= "") and label or short_path
+
+			table.insert(bookmarks, { tag = tag, path = path })
+		end
+	end
+
+	file:close()
+	return bookmarks
+end
+
+local bookmarks = load_gtk_bookmarks()
 
 require("whoosh"):setup({
 	-- Configuration bookmarks (cannot be deleted through plugin)

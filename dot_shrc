@@ -175,3 +175,7 @@ proxy-shell() {
 }
 
 alias comfy-snap='comfy node save-snapshot --output ~/.config/comfy-cli/snapshot.json'
+
+pachist() {
+  expac --timefmt='%Y-%m-%d %T' '%l\t%n' $(pacman -Qeq) | sort
+}

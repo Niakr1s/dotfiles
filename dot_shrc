@@ -2,13 +2,13 @@
 # ~/.bashrc
 #
 
-HOST_BASHRC="$HOME/.shrc.d/$HOSTNAME.sh"
-if [[ -f "$HOST_BASHRC" ]]; then
-  . "$HOST_BASHRC"
-fi
-
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
+
+HOST_SHRC="$HOME/.shrc.d/$(uname -n).sh"
+if [[ -f "$HOST_SHRC" ]]; then
+  . "$HOST_SHRC"
+fi
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'

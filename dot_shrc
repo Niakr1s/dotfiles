@@ -1,0 +1,177 @@
+#
+# ~/.bashrc
+#
+
+HOST_BASHRC="$HOME/.shrc.d/$HOSTNAME.sh"
+if [[ -f "$HOST_BASHRC" ]]; then
+  . "$HOST_BASHRC"
+fi
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+alias vim='nvim'
+alias yay='paru'
+
+PATHS=(
+  "$HOME/.asdf/shims"
+  "/usr/local/bin"
+  "/usr/bin"
+  "/bin"
+  "$HOME/.local/bin"
+  "$HOME/bin"
+  "$HOME/node_modules/.bin"
+  "$HOME/go/bin"
+  "$HOME/.cargo/bin"
+  "$HOME/.local/share/chezmoi/mgr"
+  "$HOME/.local/share/chezmoi/mgr/tools"
+  "$HOME/.config/emacs/bin"
+  "/usr/local/cuda/bin"
+)
+export PATH="$(
+  IFS=:
+  echo "${PATHS[*]}"
+)"
+
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+# Ignore commands that start with spaces and duplicates.
+export HISTCONTROL=ignoreboth
+
+# Don't add certain commands to the history file.
+export HISTORY_IGNORE="(\&|[bf]g|c|clear|history|exit|q|pwd|* --help)"
+
+# TMUX sessions preload
+TMUX_SESSIONS=(
+  cz
+)
+
+if [ -z "$TMUX" ] && command -v tmuxp &>/dev/null; then
+  for SESSION in "${TMUX_SESSIONS[@]}"; do
+    tmuxp load "$SESSION" -d &>/dev/null
+  done
+fi
+
+function txl() {
+  echo "=== Active Tmux Sessions ==="
+  if ! tmux ls 2>/dev/null; then
+    echo "(none)"
+  fi
+
+  echo ""
+  echo "=== Tmuxp Profiles ==="
+  if ! tmuxp ls 2>/dev/null; then
+    echo "(none)"
+  fi
+}
+
+function tx() {
+  local session="${1:-main}"
+
+  _tmux_connect() {
+    if [ -n "$TMUX" ]; then
+      tmux switch-client -t "=$1"
+    else
+      tmux attach -t "=$1"
+    fi
+  }
+
+  _tmux_new_session() {
+    if [ -n "$TMUX" ]; then
+      tmux new-session -d -s "$1" && tmux switch-client -t "=$1"
+    else
+      tmux new-session -s "$1"
+    fi
+  }
+
+  # 2. Check for exact running session, then tmuxp, then create new
+  if tmux has-session -t "=$session" 2>/dev/null; then
+    _tmux_connect "$session"
+    return 0
+  elif ! tmuxp load --yes "$session" &>/dev/null; then
+    _tmux_new_session "$session"
+    return $?
+  fi
+
+  return 0
+}
+
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd <"$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+  command rm -f -- "$tmp"
+}
+
+function myip() {
+  echo "$(curl -s 2ip.io) (2ip.io)"
+  echo "$(curl -s ifconfig.me) (ifconfig.me)"
+}
+
+# ALIASES
+alias make="make -j$(nproc)"
+alias ninja="ninja -j$(nproc)"
+alias c="clear"
+
+# Get the error messages from journalctl
+alias jctl="journalctl -p 3 -xb"
+
+alias ff="fastfetch"
+alias se="sudoedit"
+
+# Chezmoi
+alias cz="chezmoi"
+alias cze="chezmoi edit"
+alias czd="chezmoi diff"
+alias czm="chezmoi merge-all"
+alias czmm="chezmoi_modify_manager"
+
+# Git
+alias gst="git status"
+alias gd="git diff"
+alias gds="git diff --staged"
+alias gp="git push"
+alias gl="git pull"
+alias gf="git fetch"
+alias ga="git add"
+alias gc="git commit"
+
+# Eza
+ezaCmd() {
+  eza --group-directories-first --icons --follow-symlinks "$@"
+}
+ezaCmdTotal() {
+  ezaCmd --total-size "$@"
+}
+alias l="ezaCmd -a"
+alias ll="ezaCmd -l"
+alias la="ezaCmd -la"
+alias llt="ezaCmdTotal -l"
+alias lat="ezaCmdTotal -la"
+
+# Fixes for pagers
+export LESS='-R'
+export PAGER='less -R'
+export GIT_PAGER='less -R'
+export MANPAGER="less -R --use-color -Dd+r -Du+b"
+export MANROFFOPT="-c"
+# export PAGER="vimpager"
+# export GIT_PAGER="vimpager"
+
+# FZF config
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git --exclude dosdevices --exclude drive_c --exclude .venv'
+export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}' --walker-skip .git,node_modules,target,dosdevices,drive_c,.venv"
+export FZF_ALT_C_OPTS="--preview 'tree -C {}' --walker-skip .git,node_modules,target,dosdevices,drive_c,.venv"
+
+proxy-shell() {
+  local p="http://127.0.0.1:7897"
+  echo "On: $p"
+  http_proxy="$p" https_proxy="$p" HTTP_PROXY="$p" HTTPS_PROXY="$p" $SHELL
+  echo "Off: $p"
+}
+
+alias comfy-snap='comfy node save-snapshot --output ~/.config/comfy-cli/snapshot.json'

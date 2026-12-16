@@ -13,6 +13,12 @@ PKG_URLS=(
 )
 
 PKGS=(
+  zsh
+  zsh-autosuggestions
+  zsh-completions
+  zsh-history-substring-search
+  zsh-syntax-highlighting
+
   pacman-contrib
   devtools # pkgctl
   base-devel

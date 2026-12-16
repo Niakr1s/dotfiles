@@ -1,0 +1,84 @@
+. ~/.shrc
+
+
+if [ -f /usr/share/git/git-prompt.sh ]; then
+  source /usr/share/git/git-prompt.sh
+  export GIT_PS1_SHOWDIRTYSTATE=1
+  export GIT_PS1_SHOWUNTRACKEDFILES=1
+  export GIT_PS1_SHOWUPSTREAM="auto"
+  export GIT_PS1_SHOWCOLORHINTS=1
+
+  setopt PROMPT_SUBST
+  precmd() {
+    __git_ps1 "%F{green}%n@%m%f:%F{blue}%~%f" "%# "
+  }
+fi
+
+# emacs mode
+bindkey -e
+
+bindkey '^[[3~' delete-char          # Delete
+bindkey '^[[H'  beginning-of-line    # Home
+bindkey '^[[F'  end-of-line          # End
+bindkey '^[[1;5C' forward-word       # Ctrl + Right Arrow
+bindkey '^[[1;5D' backward-word      # Ctrl + Left Arrow
+bindkey '^[[5~' history-beginning-search-backward  # Page Up
+bindkey '^[[6~' history-beginning-search-forward   # Page Down
+bindkey '^p' history-beginning-search-backward  # Page Up
+bindkey '^n' history-beginning-search-forward   # Page Down
+
+# 1. History settings (required for good autosuggestions & substring search)
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+
+# 2. Autocompletion setup
+fpath=(/usr/share/zsh/site-functions $fpath)
+autoload -Uz compinit
+compinit
+
+# Load the complist module (needed for menu navigation keybinds)
+zmodload zsh/complist
+
+# Enable interactive arrow-key completion menu
+zstyle ':completion:*' menu select
+
+# Case-insensitive and partial-word matching
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
+
+# Colorize files and directories using standard LS_COLORS
+eval "$(dircolors -b)"
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
+# Group completions by category with styled headers
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
+zstyle ':completion:*:warnings' format '%F{red}No matches found%f'
+
+# Enable fuzzy matching fallback for typos
+zstyle ':completion:*' completer _complete _match _approximate
+zstyle ':completion:*:match:*' original only
+zstyle -e ':completion:*:approximate:*' max-errors 'reply=($((($#PREFIX+$#SUFFIX)/3))numeric)'
+
+# Optional: Navigate the open Tab menu using Ctrl+P / Ctrl+N / Ctrl+F / Ctrl+B
+bindkey -M menuselect '^P' vi-up-line-or-history
+bindkey -M menuselect '^N' vi-down-line-or-history
+bindkey -M menuselect '^B' vi-backward-char
+bindkey -M menuselect '^F' vi-forward-char
+
+# 3. Autosuggestions
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
+
+# 4. Syntax Highlighting (must be sourced BEFORE history-substring-search)
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# 5. History Substring Search & Keybindings
+source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+
+eval "$(fzf --zsh)"
+eval "$(zoxide init zsh)"

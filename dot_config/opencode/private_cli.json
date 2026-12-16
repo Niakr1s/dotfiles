@@ -3,5 +3,9 @@
   "theme": {
     "mode": "system",
     "name": "system"
+  },
+  "session": {
+    "sidebar": "hide",
+    "thinking": "show"
   }
 }

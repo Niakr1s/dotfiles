@@ -156,6 +156,7 @@ PKGS=(
 )
 
 PKGBUILDS=(
+  ~/aur/exe
 )
 
 PKGS_REMOVE=(

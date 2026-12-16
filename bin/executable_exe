@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 DRY_RUN=0
+CONFIG_ARG=""
 EXE_INPUT=""
 GAME_ARGS=()
 
@@ -8,16 +9,76 @@ show_help() {
   cat << EOF
 Usage: $(basename "$0") [OPTIONS] <path-to-exe> [-- GAME_ARGS...]
 
-Launch a Windows executable via umu-run using Proton and prefix rules from ~/.config/prefixes.
+Launch a Windows executable via umu-run using Proton. Env/profile rules are
+loaded from ~/.config/exe.json (JSON; see exe.json for the schema).
 
 Options:
-  -n, --dry-run    Print resolved paths, environment, and command without launching
-  -h, --help       Show this help message and exit
+  -n, --dry-run           Print resolved paths, environment, and command without launching
+  -c, --config PATH       Use env/profile rules from this JSON file instead of the default
+  -e, --example-config    Print an example config (valid JSON) and exit
+  -h, --help              Show this help message and exit
 
 Examples:
   $(basename "$0") Balatro.exe
+  $(basename "$0") -c ~/my-exe.json Balatro.exe
   $(basename "$0") --dry-run ~/Desktop/Games/Classic/HOMM3.exe
   $(basename "$0") game.exe -- -windowed -dx11
+EOF
+}
+
+show_example_config() {
+  cat <<'EOF'
+{
+  "_comment": "Example config for the exe launcher. Valid JSON: keys starting with _ are documentation the script ignores. Put _comment keys beside an 'env', never inside it.",
+  "_precedence": "Env layers overlay lowest-to-highest: default -> hosts[$HOSTNAME] -> matched profile. Variables already set in your shell always win over config values.",
+  "default": {
+    "env": {
+      "WINEPREFIX": "~/prefixes/DEFAULT",
+      "PROTONPATH": "GE-Proton",
+      "UMU_RUNTIME_UPDATE": "0",
+      "MANGOHUD": "1"
+    }
+  },
+
+  "hosts": {
+    "_comment": "Optional. Keyed by hostname (bash $HOSTNAME); its env overlays default when the host matches.",
+    "desktop": {
+      "env": {
+        "MESA_VK_DEVICE_SELECT": "10de:2786!",
+        "__GLX_VENDOR_LIBRARY_NAME": "nvidia",
+        "__NV_PRIME_RENDER_OFFLOAD": "1",
+        "PROTON_ENABLE_NVAPI": "1"
+      }
+    }
+  },
+
+  "profiles": {
+    "_comment": "Keyed by any name you choose; its env overlays last, so a profile wins over default and hosts. Declare only what differs from default.",
+    "battlenet": {
+      "_comment": "Example: Battle.net runs in its own prefix instead of the shared DEFAULT one.",
+      "env": {
+        "WINEPREFIX": "~/prefixes/battlenet"
+      }
+    },
+    "homm3": {
+      "env": {
+        "WINEPREFIX": "~/prefixes/homm3"
+      }
+    },
+    "stardew": {
+      "env": {
+        "WINEPREFIX": "~/prefixes/stardew"
+      }
+    }
+  },
+
+  "executables": {
+    "Battle.net.exe": "battlenet",
+    "Battle.net Launcher.exe": "battlenet",
+    "/Games/Native/HoMM3/HD_Launcher.exe": "homm3",
+    "~/Games/stardew/StardewValley.exe": "stardew"
+  }
+}
 EOF
 }
 
@@ -27,9 +88,18 @@ while (( $# > 0 )); do
       show_help
       exit 0
       ;;
+    -e|--example-config)
+      show_example_config
+      exit 0
+      ;;
     -n|--dry-run)
       DRY_RUN=1
       shift
+      ;;
+    -c|--config)
+      [[ $# -lt 2 || -z "$2" ]] && { echo "Error: --config requires a path." >&2; exit 1; }
+      CONFIG_ARG="$2"
+      shift 2
       ;;
     --)
       shift
@@ -63,48 +133,105 @@ if [[ ! -e "$EXE_INPUT" ]]; then
   exit 1
 fi
 
+# Explicit config must exist; the default path stays tolerant of being absent.
+if [[ -n "$CONFIG_ARG" && ! -f "$CONFIG_ARG" ]]; then
+  echo "Error: Config not found: $CONFIG_ARG" >&2
+  exit 1
+fi
+# Make it absolute now, because we cd into the exe's directory below and a
+# relative path would otherwise resolve against that instead.
+[[ -n "$CONFIG_ARG" ]] && CONFIG_ARG="$(realpath "$CONFIG_ARG")"
+
 EXE_PATH="$(realpath "$EXE_INPUT")"
 EXE_BASE="$(basename "$EXE_PATH")"
 EXE_NAME="${EXE_BASE%.*}"
 cd "$(dirname "$EXE_PATH")" || exit 1
 
-PREFIX_CFG="$HOME/.config/prefixes"
+PREFIX_CFG="${CONFIG_ARG:-$HOME/.config/exe.json}"
 
-# Check ~/.config/prefixes only if WINEPREFIX wasn't explicitly passed in the environment
-if [[ -z "${WINEPREFIX:-}" && -f "$PREFIX_CFG" ]]; then
-  while IFS='=' read -r key val || [[ -n "$key" ]]; do
-    # Skip empty lines and comments
-    [[ -z "${key//[[:space:]]/}" || "$key" =~ ^[[:space:]]*# ]] && continue
+# --- Environment from JSON config ------------------------------------------
+# Layers apply lowest-to-highest precedence, overlaying each onto the last:
+#   default.env  ->  hosts[$HOSTNAME].env  ->  matched profile's env
+# Variables already exported by the shell always win over config values.
+CONFIG_LOADED=""
+ENV_LAYERS=()          # trace of applied/skipped vars for echo_env and dry-run
+declare -A CONFIG_ENV  # env var names this run set from config layers
+declare -A SHELL_ENV   # env var names already present in the shell (config value skipped)
 
-    # Trim leading/trailing whitespace around key and value
-    key="${key#"${key%%[![:space:]]*}"}"
-    key="${key%"${key##*[![:space:]]}"}"
-    val="${val#"${val%%[![:space:]]*}"}"
-    val="${val%"${val##*[![:space:]]}"}"
-
-    # Expand leading ~ in the prefix path
-    val="${val/#\~/$HOME}"
-
-    # Match either full path or executable filename (case-insensitive)
-    if [[ "${EXE_PATH,,}" == "${key,,}" || "${EXE_BASE,,}" == "${key,,}" ]]; then
-      WINEPREFIX="$val"
-      break
+apply_env_layer() {
+  local label="$1" json="$2" k v
+  while IFS=$'\t' read -r k v; do
+    [[ -z "$k" ]] && continue
+    if [[ ! "$k" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]]; then
+      echo "Warning: $label has invalid variable name '$k' -- skipping." >&2
+      continue
     fi
-  done < "$PREFIX_CFG"
+    # Expand leading ~ in values (e.g. ~/prefixes/DEFAULT)
+    v="${v/#\~/$HOME}"
+    if [[ -n "${!k:-}" && -z "${CONFIG_ENV[$k]:-}" ]]; then
+      # Inherited from the user's shell -- shell always wins over config.
+      SHELL_ENV["$k"]=1
+      ENV_LAYERS+=("  $label: $k already set in shell -- kept shell value")
+    else
+      if [[ -n "${CONFIG_ENV[$k]:-}" ]]; then
+        ENV_LAYERS+=("  $label: $k=$v (overrode earlier config layer)")
+      else
+        ENV_LAYERS+=("  $label: $k=$v")
+      fi
+      export "$k=$v"
+      CONFIG_ENV["$k"]=1
+    fi
+  done < <(jq -r 'to_entries[] | select(.value | type == "string") | [.key, .value] | @tsv' <<<"$json")
+}
+
+if [[ -f "$PREFIX_CFG" ]]; then
+  if ! command -v jq >/dev/null 2>&1; then
+    echo "Error: 'jq' is required to read the config ($PREFIX_CFG)." >&2
+    exit 1
+  fi
+  if ! jq empty "$PREFIX_CFG" 2>/dev/null; then
+    echo "Error: invalid JSON in config file: $PREFIX_CFG" >&2
+    exit 1
+  fi
+  CONFIG_LOADED="$PREFIX_CFG"
+
+  # Layer 1: default.env
+  apply_env_layer "default.env" \
+    "$(jq -c '(.default.env // {}) | if type == "object" then . else {} end' "$PREFIX_CFG")"
+
+  # Layer 2: hosts[$HOSTNAME].env (only when the current host has an entry)
+  apply_env_layer "hosts.${HOSTNAME:-unset}.env" \
+    "$(jq -c --arg h "${HOSTNAME:-}" '(.hosts[$h].env // {}) | if type == "object" then . else {} end' "$PREFIX_CFG")"
+
+  # Layer 3: matched profile's env. Keys in executables match case-insensitively;
+  # keys containing '/' compare against the full exe path, bare keys against the basename.
+  # A leading ~/ in a key is expanded to $HOME first (e.g. "~/Games/x.exe"). First match wins.
+  PROFILE_NAME="$(jq -r --arg b "${EXE_BASE,,}" --arg p "${EXE_PATH,,}" --arg home "$HOME" '
+    (.executables // {}) | to_entries[]
+    | select(.key | startswith("_") | not)   # "_*" keys are documentation, never matched
+    | select(.value | type == "string")
+    | select(if (.key | contains("/")) then
+               ($p == ((if (.key | startswith("~/")) then ($home + .key[1:]) else .key end) | ascii_downcase))
+             else
+               ($b == (.key | ascii_downcase))
+             end)
+    | .value' "$PREFIX_CFG" | head -n1)"
+
+  if [[ -n "$PROFILE_NAME" ]]; then
+    if ! jq -e --arg n "$PROFILE_NAME" '(.profiles // {}) | has($n)' "$PREFIX_CFG" >/dev/null; then
+      echo "Warning: executables matched profile '$PROFILE_NAME', but no such entry in 'profiles'." >&2
+    fi
+    apply_env_layer "profiles.$PROFILE_NAME.env" \
+      "$(jq -c --arg n "$PROFILE_NAME" '(.profiles[$n].env // {}) | if type == "object" then . else {} end' "$PREFIX_CFG")"
+  fi
 fi
 
-# essential env vars
-export WINEPREFIX="${WINEPREFIX:-$HOME/prefixes/DEFAULT}"
-export PROTONPATH="${PROTONPATH:-GE-Proton}"
-export UMU_RUNTIME_UPDATE="${UMU_RUNTIME_UPDATE:-0}"
-export MANGOHUD=1
-
-# nvidia stuff
-if [[ "$HOSTNAME" == "desktop" ]]; then
-  echo "Setting env variables for desktop..."
-  export MESA_VK_DEVICE_SELECT="10de:2786!"
-  export __GLX_VENDOR_LIBRARY_NAME=nvidia
-  export __NV_PRIME_RENDER_OFFLOAD=1
+# WINEPREFIX must be absolute -- after the cd below it, a relative path would
+# build prefixes scattered inside the executable's directory. Covers both config
+# values and shell-inherited ones; unset is fine (umu-run uses its own default).
+if [[ -n "${WINEPREFIX:-}" && "$WINEPREFIX" != /* ]]; then
+  echo "Error: WINEPREFIX must be an absolute path, got '$WINEPREFIX'." >&2
+  exit 1
 fi
 
 echo_env() {
@@ -112,12 +239,29 @@ echo_env() {
   echo "PWD: $(pwd)"
   echo "EXE: $EXE_PATH"
   echo "ARGS: ${GAME_ARGS[*]}"
-  echo "PREFIX_CFG $PREFIX_CFG"
+  if [[ -n "$CONFIG_LOADED" ]]; then
+    echo "CONFIG: $CONFIG_LOADED (layers applied lowest-to-highest):"
+    if ((${#ENV_LAYERS[@]} > 0)); then
+      printf '%s\n' "${ENV_LAYERS[@]}"
+    else
+      echo "  (no config env vars applied)"
+    fi
 
-  echo ""
-  echo "WINEPREFIX: $WINEPREFIX"
-  echo "PROTONPATH: $PROTONPATH"
-  echo "UMU_RUNTIME_UPDATE: $UMU_RUNTIME_UPDATE"
+    # Effective environment: every var this run decided on, read live via ${!k}.
+    if ((${#CONFIG_ENV[@]} > 0 || ${#SHELL_ENV[@]} > 0)); then
+      echo ""
+      echo "Effective environment:"
+      local k
+      for k in $(printf '%s\n' "${!CONFIG_ENV[@]}" | sort); do
+        printf '  %s=%s (from config)\n' "$k" "${!k}"
+      done
+      for k in $(printf '%s\n' "${!SHELL_ENV[@]}" | sort); do
+        printf '  %s=%s (kept from shell)\n' "$k" "${!k}"
+      done
+    fi
+  else
+    echo "CONFIG: none ($PREFIX_CFG not found) -- no config env applied"
+  fi
   echo ""
 }
 

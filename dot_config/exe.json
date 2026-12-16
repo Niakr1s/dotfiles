@@ -1,0 +1,31 @@
+{
+  "default": {
+    "env": {
+      "WINEPREFIX": "~/prefixes/DEFAULT",
+      "PROTONPATH": "GE-Proton",
+      "UMU_RUNTIME_UPDATE": "0",
+      "MANGOHUD": "1"
+    }
+  },
+  "hosts": {
+    "desktop": {
+      "env": {
+        "MESA_VK_DEVICE_SELECT": "10de:2786!",
+        "__GLX_VENDOR_LIBRARY_NAME": "nvidia",
+        "__NV_PRIME_RENDER_OFFLOAD": "1",
+        "PROTON_ENABLE_NVAPI": "1"
+      }
+    }
+  },
+  "executables": {
+    "Battle.net.exe": "battlenet",
+    "Battle.net Launcher.exe": "battlenet"
+  },
+  "profiles": {
+    "battlenet": {
+      "env": {
+        "WINEPREFIX": "~/prefixes/battlenet"
+      }
+    }
+  }
+}

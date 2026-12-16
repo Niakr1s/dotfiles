@@ -17,15 +17,35 @@ fi
 # emacs mode
 bindkey -e
 
-bindkey '^[[3~' delete-char          # Delete
-bindkey '^[[H'  beginning-of-line    # Home
-bindkey '^[[F'  end-of-line          # End
-bindkey '^[[1;5C' forward-word       # Ctrl + Right Arrow
-bindkey '^[[1;5D' backward-word      # Ctrl + Left Arrow
-bindkey '^[[5~' history-beginning-search-backward  # Page Up
-bindkey '^[[6~' history-beginning-search-forward   # Page Down
-bindkey '^p' history-beginning-search-backward  # Page Up
-bindkey '^n' history-beginning-search-forward   # Page Down
+# 1. Enable application mode so $terminfo keys match what the terminal sends
+if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
+    autoload -Uz add-zle-hook-widget
+    function zle_application_mode_start { echoti smkx }
+    function zle_application_mode_stop  { echoti rmkx }
+    add-zle-hook-widget -Uz zle-line-init   zle_application_mode_start
+    add-zle-hook-widget -Uz zle-line-finish zle_application_mode_stop
+fi
+
+# 2. Standard Navigation & Editing (Dynamic via terminfo)
+[[ -n "${terminfo[kdch1]}" ]] && bindkey "${terminfo[kdch1]}" delete-char                        # Delete
+[[ -n "${terminfo[khome]}" ]] && bindkey "${terminfo[khome]}" beginning-of-line                  # Home
+[[ -n "${terminfo[kend]}"  ]] && bindkey "${terminfo[kend]}"  end-of-line                        # End
+[[ -n "${terminfo[kpp]}"   ]] && bindkey "${terminfo[kpp]}"   history-beginning-search-backward  # Page Up
+[[ -n "${terminfo[knp]}"   ]] && bindkey "${terminfo[knp]}"   history-beginning-search-forward   # Page Down
+
+# 3. Word Jumping (Ctrl + Left/Right Arrow)
+# Standard xterm/Kitty sequences
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+# Tmux / rxvt / alternative terminal sequences
+bindkey '^[OC'    forward-word
+bindkey '^[OD'    backward-word
+bindkey '^[[5C'   forward-word
+bindkey '^[[5D'   backward-word
+
+# 4. Ctrl+P / Ctrl+N History Search (Already universal)
+bindkey '^p' history-beginning-search-backward
+bindkey '^n' history-beginning-search-forward
 
 # 1. History settings (required for good autosuggestions & substring search)
 HISTFILE=~/.zsh_history

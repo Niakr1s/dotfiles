@@ -103,7 +103,10 @@ pkg_url_install() {
 pkg_remove() {
   local pkgs=("$@")
   log_info "Removing: ${pkgs[*]}"
-  sudo pacman -Rns --noconfirm "${pkgs[@]}"
+
+  for pkg in "${pkgs[@]}"; do
+    sudo pacman -Rns --noconfirm "$pkg"
+  done
 }
 
 flatpak_install() {

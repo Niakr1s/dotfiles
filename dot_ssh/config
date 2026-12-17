@@ -1,3 +1,9 @@
 Host 192.168.1.*
     UserKnownHostsFile /dev/null
     StrictHostKeyChecking no
+
+Host iphone4
+    HostName 192.168.1.22
+    User root
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa

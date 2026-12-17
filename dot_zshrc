@@ -51,8 +51,8 @@ bindkey '^[[5C'   forward-word   # Ctrl + Right Arrow (fallback)
 bindkey '^[[5D'   backward-word  # Ctrl + Left Arrow (fallback)
 
 # 4. Ctrl+P / Ctrl+N History Search (Already universal)
-bindkey '^p' history-beginning-search-backward
-bindkey '^n' history-beginning-search-forward
+bindkey '^p' up-line-or-search
+bindkey '^n' down-line-or-search
 
 # 1. History settings (required for good autosuggestions & substring search)
 HISTFILE=~/.zsh_history

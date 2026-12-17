@@ -179,3 +179,6 @@ alias comfy-snap='comfy node save-snapshot --output ~/.config/comfy-cli/snapshot
 pachist() {
   expac --timefmt='%Y-%m-%d %T' '%l\t%n' $(pacman -Qeq) | sort
 }
+
+alias infinix="sshfs infinix:/storage/emulated/0 ~/drives/infinix"
+alias iphone4="sshfs iphone4:/var/mobile ~/drives/iphone4"

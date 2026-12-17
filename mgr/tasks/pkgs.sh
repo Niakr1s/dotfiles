@@ -72,6 +72,11 @@ PKGS=(
   chaotic-aur/joystickwake
   inotify-tools
 
+  # needed to run this to make android phone appear in nautilus sidebar
+  # systemctl --user restart gvfs-daemon gvfs-mtp-volume-monitor
+  # nautilus -q
+  android-udev gvfs-mtp # android auto mount
+
   chaotic-aur/apollo # sunshine alternative
 
   bubblewrap

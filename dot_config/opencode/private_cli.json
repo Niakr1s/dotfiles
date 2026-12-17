@@ -6,6 +6,7 @@
   },
   "session": {
     "sidebar": "hide",
-    "thinking": "show"
+    "thinking": "show",
+    "grouping": "auto"
   }
 }

@@ -25,6 +25,9 @@ prepend_previewers = [
 ]
 
 [opener]
+edit = [
+  { run = "${EDITOR:-vim} %s", desc = "Edit", block = true, for = "linux" },
+]
 custom = [
   { run = "xdg-open %s", desc = "open", for = "linux", orphan = true },
   { run = "unar %s", desc = "extract", for = "linux", orphan = false, block = true },
@@ -35,6 +38,7 @@ custom = [
 
 [open]
 rules = [
+  { url = "bulk-rename.txt", use = "edit" },
 	{ url = "*/", use = "custom" },
 	{ url = "*", use = "custom" },
 ]

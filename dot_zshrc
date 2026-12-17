@@ -33,15 +33,22 @@ fi
 [[ -n "${terminfo[kpp]}"   ]] && bindkey "${terminfo[kpp]}"   history-beginning-search-backward  # Page Up
 [[ -n "${terminfo[knp]}"   ]] && bindkey "${terminfo[knp]}"   history-beginning-search-forward   # Page Down
 
-# 3. Word Jumping (Ctrl + Left/Right Arrow)
-# Standard xterm/Kitty sequences
-bindkey '^[[1;5C' forward-word
-bindkey '^[[1;5D' backward-word
-# Tmux / rxvt / alternative terminal sequences
-bindkey '^[OC'    forward-word
-bindkey '^[OD'    backward-word
-bindkey '^[[5C'   forward-word
-bindkey '^[[5D'   backward-word
+
+# 3. Normal Arrows (ensure plain arrows move by character in application mode)
+[[ -n "${terminfo[kcuf1]}" ]] && bindkey "${terminfo[kcuf1]}" forward-char   # Right Arrow
+[[ -n "${terminfo[kcub1]}" ]] && bindkey "${terminfo[kcub1]}" backward-char  # Left Arrow
+
+# 4. Word Jumping (Shift + Left/Right Arrow)
+bindkey '^[[1;2C' forward-word   # Shift + Right Arrow
+bindkey '^[[1;2D' backward-word  # Shift + Left Arrow
+bindkey '^[[2C'   forward-word   # Shift + Right Arrow (fallback)
+bindkey '^[[2D'   backward-word  # Shift + Left Arrow (fallback)
+
+# (Optional) Keep Ctrl + Left/Right working too, without breaking plain arrows
+bindkey '^[[1;5C' forward-word   # Ctrl + Right Arrow
+bindkey '^[[1;5D' backward-word  # Ctrl + Left Arrow
+bindkey '^[[5C'   forward-word   # Ctrl + Right Arrow (fallback)
+bindkey '^[[5D'   backward-word  # Ctrl + Left Arrow (fallback)
 
 # 4. Ctrl+P / Ctrl+N History Search (Already universal)
 bindkey '^p' history-beginning-search-backward

@@ -134,7 +134,6 @@ PKGS=(
 
   # gaming
   umu-launcher
-  chaotic-aur/proton-cachyos-slr
   mangohud gamescope
   gamemode lib32-gamemode
   chaotic-aur/vkbasalt
@@ -174,6 +173,7 @@ PKGS_REMOVE=(
   snixembed
   cosmic-viewer
   lutris
+  chaotic-aur/proton-cachyos-slr
 )
 
 AM_PKGS=(

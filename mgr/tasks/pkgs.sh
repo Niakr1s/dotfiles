@@ -173,7 +173,7 @@ PKGS_REMOVE=(
   snixembed
   cosmic-viewer
   lutris
-  chaotic-aur/proton-cachyos-slr
+  proton-cachyos-slr
 )
 
 AM_PKGS=(

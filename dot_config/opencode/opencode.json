@@ -7,7 +7,8 @@
       "name": "llama.cpp (Local)",
       "options": {
         "baseURL": "http://localhost:9931/v1",
-        "apiKey": "sk-no-key-required"
+        "apiKey": "sk-no-key-required",
+        "timeout": false,
       },
       "models": {
         "qwen-dense": {

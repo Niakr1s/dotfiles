@@ -20,8 +20,8 @@ ExecStart=/opt/llama.cpp-cmpfix/bin/llama-server \
     --ui-mcp-proxy \
     --tools all \
     --allow-unauthenticated-tools \
-    --cache-ram 0 \
-    --ctx-checkpoints 0 \
+    --cache-ram 8192 \
+    --ctx-checkpoints 8 \
     --load-mode none \
     --parallel 1 \
     --flash-attn on \

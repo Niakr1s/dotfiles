@@ -21,7 +21,7 @@ ExecStart=/opt/llama.cpp-cmpfix/bin/llama-server \
     --tools all \
     --allow-unauthenticated-tools \
     --cache-ram 8192 \
-    --ctx-checkpoints 32 \
+    --ctx-checkpoints 8 \
     --load-mode none \
     --parallel 1 \
     --flash-attn on \

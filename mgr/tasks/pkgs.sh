@@ -209,6 +209,7 @@ CARGO_PKGS=(
 
 UV_PKGS=(
   comfy-cli
+  "git+https://github.com/Niakr1s/tgdigest"
 )
 
 function post_install() {

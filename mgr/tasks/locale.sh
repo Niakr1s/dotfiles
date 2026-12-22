@@ -21,7 +21,7 @@ log_info "$LOCALE_CONF_PATH set."
 
 log_info "Enabling $TIME_LOCALE in $LOCALE_GEN_PATH.."
 
-for loc in "$MAIN_LOCALE" "$TIME_LOCALE"; do
+for loc in "$MAIN_LOCALE" "$TIME_LOCALE" "$RU_LOCALE"; do
   if grep -q "^$loc" "$LOCALE_GEN_PATH"; then
     log_info "$loc is already enabled, skipping..."
   else

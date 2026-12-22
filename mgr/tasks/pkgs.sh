@@ -98,6 +98,7 @@ PKGS=(
   python-pyfuse3
   python-pyudev
   python-huggingface-hub
+  python-mutagen # mid3iconv
 
   # prog
   chaotic-aur/asdf-vm

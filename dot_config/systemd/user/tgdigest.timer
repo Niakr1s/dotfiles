@@ -1,0 +1,10 @@
+[Unit]
+Description=Run tgdigest daily after midnight
+
+[Timer]
+OnCalendar=*-*-* 00:05:00
+OnBootSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

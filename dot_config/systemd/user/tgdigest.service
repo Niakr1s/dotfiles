@@ -1,0 +1,13 @@
+[Unit]
+Description=Generate Telegram channel digest
+Requires=llama@1.service
+After=network-online.target llama@1.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/user/.local/bin/tgdigest summarize --last-days 3
+
+# Low CPU and Disk priority
+Nice=19
+IOSchedulingClass=idle

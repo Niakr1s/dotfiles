@@ -37,5 +37,5 @@ if ! sudo locale-gen ; then
 fi
 
 
-log_info "Disabling alt+shift..."
-sudo localectl set-x11-keymap us pc105 "" ""
+# log_info "Disabling alt+shift..."
+# sudo localectl set-x11-keymap us pc105 "" ""

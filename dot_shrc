@@ -182,3 +182,131 @@ pachist() {
 
 alias infinix="sshfs infinix:/storage/emulated/0 ~/drives/infinix"
 alias iphone4="sshfs iphone4:/var/mobile ~/drives/iphone4"
+
+
+fixtags() {
+    local encoding="CP1251"
+    local apply=0
+    local is_dir=0
+    local targets=()
+
+    # Parse arguments in any order
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -h|--help)
+                cat << 'EOF'
+Usage: fixtags [OPTIONS] [FILE(S) | DIR]
+
+Preview or convert MP3 ID3 tags to UTF-8 using mid3iconv.
+
+Options:
+  -h, --help              Show this help message and exit
+  -e, --encoding <ENC>    Source encoding (Default: CP1251)
+  -a, --apply             Apply changes (Default is safe dry-run preview)
+  -d, --dir               Target a directory recursively instead of individual files
+
+Common Encodings:
+  CP1251          Windows Cyrillic (Default - most common for Russian MP3s)
+  KOI8-R          Unix/Linux Russian Cyrillic
+  CP866           DOS / OEM Russian Cyrillic (box-drawing characters)
+  ISO-8859-5      ISO Cyrillic
+  MacCyrillic     Classic Mac OS Cyrillic
+  CP1252          Western European (Windows Latin-1)
+
+Examples:
+  fixtags "01 Song.mp3"                  # Preview single file (CP1251)
+  fixtags *.mp3                          # Preview first file of wildcard match
+  fixtags -a *.mp3                       # Convert all matched MP3s in current dir
+  fixtags -e KOI8-R -a "01 Song.mp3"     # Convert single file with KOI8-R
+  fixtags --dir                          # Preview first MP3 recursively in current dir
+  fixtags --dir -a ~/Music/Album         # Convert all MP3s recursively in specific dir
+EOF
+                return 0
+                ;;
+            -a|--apply)
+                apply=1
+                shift
+                ;;
+            -d|--dir)
+                is_dir=1
+                shift
+                ;;
+            -e|--encoding)
+                if [[ -z "$2" ]]; then
+                    echo "Error: --encoding requires a value." >&2
+                    return 1
+                fi
+                encoding="$2"
+                shift 2
+                ;;
+            -*)
+                echo "Unknown option: $1 (use --help for usage)" >&2
+                return 1
+                ;;
+            *)
+                targets+=("$1")
+                shift
+                ;;
+        esac
+    done
+
+    # Validate targets based on directory mode vs file(s) mode
+    local sample=""
+    if [[ $is_dir -eq 1 ]]; then
+        local dir="${targets[0]:-.}"
+        if [[ ! -d "$dir" ]]; then
+            echo "Error: Directory '$dir' not found." >&2
+            return 1
+        fi
+        sample=$(find "$dir" -iname "*.mp3" -print -quit)
+        if [[ -z "$sample" ]]; then
+            echo "No MP3 files found in directory '$dir'." >&2
+            return 1
+        fi
+    else
+        if [[ ${#targets[@]} -eq 0 ]]; then
+            echo "Error: Specify one or more MP3 files, or use --dir for directory mode." >&2
+            return 1
+        fi
+        for f in "${targets[@]}"; do
+            if [[ ! -f "$f" ]]; then
+                echo "Error: File '$f' not found." >&2
+                return 1
+            fi
+        done
+        # Works in both Bash (0-indexed) and Zsh (1-indexed via first element expansion)
+        sample="${targets[@]:0:1}"
+    fi
+
+    # Execute apply or dry-run preview
+    if [[ $apply -eq 1 ]]; then
+        if [[ $is_dir -eq 1 ]]; then
+            local dir="${targets[0]:-.}"
+            echo "Converting all MP3 tags recursively in '$dir' using encoding: $encoding..."
+            find "$dir" -iname "*.mp3" -exec mid3iconv -e "$encoding" {} +
+        else
+            echo "Converting ${#targets[@]} file(s) using encoding: $encoding..."
+            mid3iconv -e "$encoding" "${targets[@]}"
+        fi
+        echo "Done! Remember to update your collection in Strawberry."
+    else
+        echo "=== DRY RUN (Previewing: $sample with $encoding) ==="
+        local tmpfile
+        tmpfile=$(mktemp /tmp/tagtest.XXXXXX.mp3)
+
+        cp "$sample" "$tmpfile" && \
+        mid3iconv -e "$encoding" "$tmpfile" >/dev/null && \
+        mid3v2 -l "$tmpfile"
+
+        rm -f "$tmpfile"
+        echo "======================================================"
+        if [[ $is_dir -eq 1 ]]; then
+            local dir="${targets[0]:-.}"
+            echo "To apply recursively to '$dir', run: fixtags --dir -e $encoding -a \"$dir\""
+        elif [[ ${#targets[@]} -gt 1 ]]; then
+            echo "Matched ${#targets[@]} files. Re-run with -a to apply to all of them."
+        else
+            echo "To apply to this file, run: fixtags -e $encoding -a \"$sample\""
+        fi
+    fi
+}

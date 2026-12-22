@@ -134,6 +134,7 @@ PKGS=(
 
   # gaming
   umu-launcher
+  wine
   mangohud gamescope
   gamemode lib32-gamemode
   chaotic-aur/vkbasalt

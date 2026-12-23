@@ -14,3 +14,4 @@ bind 'set show-all-if-ambiguous on'
 
 eval "$(fzf --bash)"
 eval "$(zoxide init bash)"
+eval "$(direnv hook bash)"

@@ -109,3 +109,4 @@ source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring
 
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
+eval "$(direnv hook zsh)"

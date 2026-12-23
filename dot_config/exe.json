@@ -4,7 +4,8 @@
       "WINEPREFIX": "~/prefixes/DEFAULT",
       "PROTONPATH": "GE-Proton",
       "UMU_RUNTIME_UPDATE": "0",
-      "MANGOHUD": "1"
+      "MANGOHUD": "1",
+      "PROTON_ENABLE_WAYLAND": "1"
     }
   },
   "hosts": {

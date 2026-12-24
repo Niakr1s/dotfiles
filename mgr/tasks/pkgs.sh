@@ -143,6 +143,7 @@ PKGS=(
 
   # gui
   firefox
+  chromium
   gnome-disk-utility
   kitty
   mission-center

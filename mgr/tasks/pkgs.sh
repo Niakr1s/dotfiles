@@ -31,6 +31,7 @@ PKGS=(
 
   ufw
   eza tree bat fd fzf ripgrep
+  chaotic-aur/ripdrag
   compsize
   tmux
   imagemagick

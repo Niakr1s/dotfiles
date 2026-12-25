@@ -28,7 +28,6 @@
       }
     }
   },
-  "model": "llama.cpp/muse-glimmer",
   "mcp": {
     "searxng": {
       "type": "local",
@@ -65,8 +64,16 @@
       ]
     }
   },
+  "model": "llama.cpp/muse-glimmer",
   "agent": {
+    "plan": {
+      "model": "llama.cpp/muse-glimmer"
+    },
+    "build": {
+      "model": "llama.cpp/muse-glimmer"
+    },
     "ask": {
+      "model": "llama.cpp/qwen-moe",
       "description": "General-purpose Q&A assistant with web search and man/cat access",
       "mode": "subagent",
       "prompt": "You are a helpful, concise general-purpose assistant. Answer any question clearly using Markdown. Use available web search MCP tools for current events, movies, facts, or anything requiring up-to-date information. For local system questions, you may only use `man`, `cat`, `col`, `grep`, `head`, and `tail`.",

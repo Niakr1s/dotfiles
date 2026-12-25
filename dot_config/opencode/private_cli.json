@@ -7,5 +7,11 @@
   "session": {
     "sidebar": "hide",
     "thinking": "hide"
+  },
+  "keybinds": {
+    "session.first": "ctrl+home",
+    "session.last": "ctrl+end",
+    "input.line.home": "home",
+    "input.line.end": "end"
   }
 }

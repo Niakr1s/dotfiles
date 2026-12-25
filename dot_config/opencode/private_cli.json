@@ -5,6 +5,7 @@
     "name": "system"
   },
   "session": {
-    "sidebar": "hide"
+    "sidebar": "hide",
+    "thinking": "hide"
   }
 }

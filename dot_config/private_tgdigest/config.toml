@@ -1,0 +1,23 @@
+# tgdigest configuration — copy to config.toml and edit.
+# Secrets can also come from the environment (they take precedence):
+#   TGDIGEST_API_ID, TGDIGEST_API_HASH, TGDIGEST_LLM_BASE_URL, TGDIGEST_MODEL
+
+[telegram]
+# From https://my.telegram.org -> API development tools
+proxy = "http://127.0.0.1:7897"            # e.g. "socks5://127.0.0.1:1080"   or set TGDIGEST_PROXY
+
+[llm]
+# llama.cpp server (OpenAI-compatible endpoint); include the /v1 path
+base_url = "http://llama.localhost/v1"
+model = "qwen-moe"
+temperature = 0.2
+max_tokens = 0             # 0 = unlimited (recommended; server generates until done)
+timeout_seconds = 180
+
+[digest]
+per_post_char_limit = 0          # 0 = off; >0 truncates very long posts before sending
+fetch_limit = 500                # max new posts fetched per channel per run
+language = "russian"
+
+[paths]
+out_dir = "~/Notes/tgdigest"

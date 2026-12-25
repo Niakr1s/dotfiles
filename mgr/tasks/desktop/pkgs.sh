@@ -9,7 +9,6 @@ PKGS=(
 )
 
 PKGBUILDS=(
-  "/home/user/aur/llama.cpp-cmpfix"
 )
 
 PKGS_REMOVE=(

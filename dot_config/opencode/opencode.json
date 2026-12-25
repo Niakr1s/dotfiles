@@ -76,6 +76,9 @@
       "model": "llama.cpp/muse-glimmer",
       "description": "General-purpose Q&A assistant with web search and man/cat access",
       "mode": "subagent",
+      "options": {
+        "reasoningEffort": "low"
+      },
       "prompt": "You are a helpful, concise general-purpose assistant. Answer any question clearly using Markdown. Use available web search MCP tools for current events, movies, facts, or anything requiring up-to-date information. For local system questions, you may only use `man`, `cat`, `col`, `grep`, `head`, and `tail`.",
       "permission": {
         "edit": "deny",

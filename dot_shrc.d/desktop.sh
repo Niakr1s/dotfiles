@@ -73,9 +73,9 @@ luksMountUmount "fabfb454-6de2-412d-8bc7-b56a849c77c7" "hdd24"
 
 ask() {
   if [ -t 0 ]; then
-    opencode run --agent ask "$*" | glow -
+    OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode run --agent ask "$*" | glow -
   else
-    opencode run --agent ask "$*" <&0 | glow -
+    OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode run --agent ask "$*" <&0 | glow -
   fi
 }
 

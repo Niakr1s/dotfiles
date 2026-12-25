@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODEL="/home/user/models/LLM/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/Qwen3-TTS-12Hz-1.7B-Base-Q4_K_M.gguf"
+MMPROJ="/home/user/models/LLM/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf"
+VOICE="/home/user/.local/share/chezmoi/misc/qwen3-tts-voice.wav"
+
+TEXT="${*:-$([[ ! -t 0 ]] && cat || true)}"
+[[ -z "$TEXT" ]] && { echo "Usage: say \"text\" (or pipe via stdin)" >&2; exit 1; }
+
+TMP_DIR=$(mktemp -d /tmp/llama-tts.XXXXXX)
+PLAY_PID=""
+
+cleanup() {
+  [[ -n "$PLAY_PID" ]] && kill "$PLAY_PID" 2>/dev/null || true
+  rm -rf "$TMP_DIR"
+}
+trap cleanup EXIT INT TERM
+
+IDX=0
+while IFS= read -r line; do
+  [[ -z "$line" ]] && continue
+  IDX=$((IDX + 1))
+  OUT="$TMP_DIR/chunk_${IDX}.wav"
+
+  llama-tts \
+    -m "$MODEL" \
+    -mm "$MMPROJ" \
+    --tts-speaker-file "$VOICE" \
+    -ngl 1 \
+    -t 2 \
+    -p "$line" \
+    --output "$OUT" >/dev/null 2>&1
+
+  [[ -n "$PLAY_PID" ]] && wait "$PLAY_PID" 2>/dev/null || true
+  pw-play "$OUT" &
+  PLAY_PID=$!
+done < <(python3 -c '
+import re, sys
+for s in re.split(r"(?<=[.!?…])\s+", sys.argv[1].strip()):
+    s = s.strip()
+    if s:
+        print(s if s[-1] in ".!?…" else s + ".")
+' "$TEXT")
+
+[[ -n "$PLAY_PID" ]] && wait "$PLAY_PID" 2>/dev/null || true

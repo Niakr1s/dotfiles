@@ -5,3 +5,4 @@ mgr
 **/*.src.json
 bak/
 archinstall
+misc/

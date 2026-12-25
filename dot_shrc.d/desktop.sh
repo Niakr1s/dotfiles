@@ -78,3 +78,5 @@ ask() {
     opencode run --agent ask "$*" <&0 | glow -
   fi
 }
+
+alias say='CUDA_VISIBLE_DEVICES=0 $HOME/bin/say'

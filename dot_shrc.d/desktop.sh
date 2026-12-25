@@ -80,3 +80,4 @@ ask() {
 }
 
 alias say='CUDA_VISIBLE_DEVICES=0 $HOME/bin/say'
+alias news='TGDIGEST_MODEL=qwen-moe tgdigest summarize --tts --last-hours 3 | CUDA_VISIBLE_DEVICES=0 say'

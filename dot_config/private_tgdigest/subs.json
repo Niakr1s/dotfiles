@@ -1,0 +1,256 @@
+{
+  "format": "tgdigest-subs",
+  "format_version": 3,
+  "telegram": {
+    "channels": [
+      {
+        "tg_id": 1006225886,
+        "username": "zavtracast",
+        "title": "Zavtracast",
+        "alias": "news_zavtracast"
+      },
+      {
+        "tg_id": 1009232144,
+        "username": "dvachannel",
+        "title": "Двач",
+        "alias": "news_dvach1"
+      },
+      {
+        "tg_id": 1021354797,
+        "username": "g33ks",
+        "title": "Geeks",
+        "alias": "news_geeks"
+      },
+      {
+        "tg_id": 1032086354,
+        "username": "habr_com",
+        "title": "Хабр",
+        "alias": "news_habr"
+      },
+      {
+        "tg_id": 1094392793,
+        "username": "abuwtf",
+        "title": "Абу",
+        "alias": "news_abu"
+      },
+      {
+        "tg_id": 1129711355,
+        "username": "ChuvashiaDream",
+        "title": "Сердитая Чувашия",
+        "alias": "news_serditaya_chuvashia"
+      },
+      {
+        "tg_id": 1137857399,
+        "username": "pg21ru",
+        "title": "Про Город Чебоксары | Новости Чувашии",
+        "alias": "news_progorod"
+      },
+      {
+        "tg_id": 1166834860,
+        "username": "ru2ch",
+        "title": "Ньюсач/Двач",
+        "alias": "news_dvach2"
+      },
+      {
+        "tg_id": 1335406616,
+        "title": "Чебоксары Общаемся | Яндекс Еда",
+        "alias": "dostavka_yeda_chat_cheb"
+      },
+      {
+        "tg_id": 1385064706,
+        "username": "cheb_eda",
+        "title": "Чебоксары Яндекс Еда | Доставка",
+        "alias": "dostavka_ydostavka_chat_cheb"
+      },
+      {
+        "tg_id": 1395363861,
+        "username": "ProxyMTProto",
+        "title": "Proxy MTProto",
+        "alias": "proxymtproto",
+        "disabled": true
+      },
+      {
+        "tg_id": 1739573839,
+        "title": "Новости для курьеров Х5",
+        "alias": "dostavka_x5_news"
+      },
+      {
+        "tg_id": 1850062947,
+        "username": "magnitcouriers_chat",
+        "title": "Магнит курьер | чат курьеров Магнит доставки, помощь в работе и общение",
+        "alias": "dostavka_magnit_chat_unofficial",
+        "disabled_topics": [
+          1,
+          6714,
+          6722,
+          6726,
+          6729,
+          6731,
+          6733,
+          6735,
+          6737,
+          6739,
+          6741,
+          6745,
+          6748,
+          6750,
+          6752,
+          6754,
+          6758,
+          6761,
+          6763,
+          6765,
+          6767,
+          6769,
+          6772,
+          6774,
+          6776,
+          6780,
+          6783,
+          6790,
+          6801,
+          6804,
+          6808,
+          6814,
+          6816,
+          6818,
+          6820,
+          6826,
+          6828,
+          19056,
+          19058,
+          19068,
+          19169,
+          19174,
+          19177,
+          19199,
+          19210,
+          19214,
+          19218,
+          23831,
+          26473,
+          539755,
+          618164,
+          681272,
+          731526,
+          921280,
+          949191
+        ]
+      },
+      {
+        "tg_id": 1904389113,
+        "username": "StatusQuoTG",
+        "title": "StatusQuo 🎥",
+        "alias": "statusquo"
+      },
+      {
+        "tg_id": 1908091203,
+        "username": "ximperlinux",
+        "title": "Ximper Linux Чаты",
+        "alias": "ximper"
+      },
+      {
+        "tg_id": 2002028349,
+        "username": "magnit_speak",
+        "title": "Магнит для курьеров: чат",
+        "alias": "dostavka_magnit_chat_official",
+        "disabled_topics": [
+          4955,
+          4983,
+          4992,
+          5022,
+          5035,
+          5142,
+          5153,
+          5172,
+          5185,
+          5218,
+          5561,
+          5603,
+          5680,
+          5694,
+          5885,
+          5973,
+          6121,
+          8572,
+          14184,
+          14668,
+          14816,
+          81809,
+          92391,
+          112924,
+          163399,
+          172517,
+          198759,
+          260517
+        ]
+      },
+      {
+        "tg_id": 2068969949,
+        "title": "SocksFactory",
+        "alias": "socks_factory",
+        "disabled_topics": [
+          1,
+          10942
+        ]
+      },
+      {
+        "tg_id": 2143644532,
+        "username": "X5courers",
+        "title": "Курьер Х5 Доставка Пятёрочка, Перекресток, x5",
+        "alias": "dostavka_x5_chat"
+      },
+      {
+        "tg_id": 2451207587,
+        "username": "magnitcore",
+        "title": "Магнит для курьеров",
+        "alias": "dostavka_magnit_news"
+      }
+    ]
+  },
+  "boards": {
+    "subscriptions": [
+      {
+        "board": "bi",
+        "thread_num": 1300714,
+        "alias": "bike_newfags"
+      },
+      {
+        "board": "bi",
+        "subject_filter": "^ВЕЛОПДД ТРЕД",
+        "alias": "bike_pdd"
+      },
+      {
+        "board": "wrk",
+        "subject_filter": "^Курьер.* элиты",
+        "alias": "courier",
+        "disabled": true
+      },
+      {
+        "board": "s",
+        "subject_filter": "^GNULinux thread",
+        "alias": "gnulinux",
+        "disabled": true
+      },
+      {
+        "board": "pr",
+        "subject_filter": "^АЙТИ СДОХЛО",
+        "alias": "it_dead",
+        "disabled_threads": [
+          3751704,
+          3756040
+        ]
+      },
+      {
+        "board": "ai",
+        "subject_filter": "^Локальные языковые модели",
+        "alias": "llm"
+      },
+      {
+        "board": "hw",
+        "thread_num": 4906242,
+        "alias": "nvidia"
+      }
+    ]
+  }
+}

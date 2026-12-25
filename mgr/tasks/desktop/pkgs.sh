@@ -5,6 +5,7 @@ set -o pipefail
 
 PKGS=(
   aur/nvidia-pstated
+  llama-cpp ggml-cuda
 )
 
 PKGBUILDS=(

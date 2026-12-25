@@ -28,7 +28,7 @@
       }
     }
   },
-  "model": "llama.cpp/qwen-moe",
+  "model": "llama.cpp/muse-glimmer",
   "mcp": {
     "searxng": {
       "type": "local",

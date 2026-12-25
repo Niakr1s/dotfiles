@@ -6,7 +6,8 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/home/user/.local/bin/tgdigest summarize --last-days 3
+; ExecStart=/home/user/.local/bin/tgdigest summarize --last-days 3
+ExecStart=/usr/bin/systemd-inhibit --what=shutdown:sleep --who="tgdigest" --why="Daily Telegram digest generation in progress" --mode=block /home/user/.local/bin/tgdigest summarize --last-days 3
 
 # Low CPU and Disk priority
 Nice=19

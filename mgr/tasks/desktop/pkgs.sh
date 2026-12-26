@@ -26,6 +26,7 @@ CARGO_PKGS=(
 )
 
 AM_PKGS=(
+  sunshine
 )
 
 ASDF_PLUGINS=(

@@ -1,0 +1,19 @@
+[Unit]
+Description=llama-swap instance
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+ExecStart=llama-swap \
+    --config %h/.config/llama/llama-swap.yaml \
+    --listen 0.0.0.0:9931
+
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGINT
+
+[Install]
+WantedBy=default.target

@@ -52,22 +52,36 @@
         "qwen-moe": {
           "name": "qwen-moe",
           "limit": {
-            "context": 250000,
+            "context": 222222,
             "output": 65536,
           }
         },
         "muse-glimmer": {
           "name": "muse-glimmer",
           "limit": {
-            "context": 560000,
+            "context": 600000,
+            "output": 65536,
+          }
+        },
+        "gemma": {
+          "name": "gemma",
+          "limit": {
+            "context": 100000,
+            "output": 65536,
+          }
+        },
+        "gemma-small": {
+          "name": "gemma-small",
+          "limit": {
+            "context": 262144,
             "output": 65536,
           }
         },
         "lfm-small": {
           "name": "lfm-small",
           "limit": {
-            "context": 65536,
-            "output": 16384,
+            "context": 32768,
+            "output": 8192,
           }
         },
       }
@@ -82,45 +96,10 @@
     "build": {
       "model": "llama.cpp/muse-glimmer"
     },
-    "fast": {
-      "description": "Lightweight 1.7B model (64K context) for reading files, searching logs, and targeted SearXNG lookups. Best at extracting and summarizing facts—avoid complex reasoning tasks, give clear concrete prompts, and verify its conclusions.",
-      "mode": "subagent",
-      "model": "llama.cpp/lfm-small",
-      "temperature": 0.1,
-      "prompt": "Answer directly from your own knowledge for standard concepts, syntax, CLI usage, and general facts. Use the SearXNG search tool ONLY when the question requires current/recent information, live data, or specific facts you do not know. Limit yourself to a minimum amount of searches query per question.",
-      "steps": 6,
-      "permissions": [
-        {
-          "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "webfetch",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "websearch",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "deny"
-        }
-      ]
-    },
     "ask": {
       "description": "Pure text Q&A without any tools",
       "mode": "subagent",
-      "model": "llama.cpp/lfm-small",
+      "model": "llama.cpp/qwen-moe",
       "temperature": 0.1,
       "permissions": [
         {

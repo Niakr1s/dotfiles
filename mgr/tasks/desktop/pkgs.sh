@@ -7,6 +7,7 @@ PKGS=(
   aur/nvidia-pstated
   llama-cpp ggml-cuda
   aur/llama-swap-bin
+  aur/sunshine-bin
 )
 
 PKGBUILDS=(
@@ -25,7 +26,6 @@ CARGO_PKGS=(
 )
 
 AM_PKGS=(
-  sunshine
 )
 
 ASDF_PLUGINS=(

@@ -52,7 +52,11 @@
         "baseURL": "http://llama.localhost/v1",
         "modelsDiscovery": {
           "enabled": true,
-          "modelInfoFormat": "models.dev"
+          "modelInfoFormat": "models.dev",
+          "cache": {
+            "enabled": true,
+            "ttlSeconds": 86400
+          }
         }
       }
     }

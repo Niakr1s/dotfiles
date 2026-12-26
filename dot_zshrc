@@ -26,12 +26,70 @@ if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
     add-zle-hook-widget -Uz zle-line-finish zle_application_mode_stop
 fi
 
+# Custom history search that ignores leading VAR=val assignments
+# Matches both `cmd ...` and `ANY_ENV=1 cmd ...` in history
+_history-search-ignore-env() {
+    local direction=$1
+    local env_regex='^(([A-Za-z_][A-Za-z0-9_]*=([^[:space:]"'\'']+|"[^"]*"|'\''[^'\'']*'\'')[[:space:]]+)+)(.*)$'
+
+    # Remember original text on the first press of a search sequence
+    if [[ $LASTWIDGET != history-search-*-ignore-env ]]; then
+        _HSEARCH_ORIG_LBUFFER=$LBUFFER
+        _HSEARCH_ORIG_RBUFFER=$RBUFFER
+        _HSEARCH_HISTNO=$HISTNO
+
+        if [[ $_HSEARCH_ORIG_LBUFFER =~ $env_regex ]]; then
+            _HSEARCH_ENV=$match[1]
+            _HSEARCH_CMD=$match[4]
+        else
+            _HSEARCH_ENV=""
+            _HSEARCH_CMD=$_HSEARCH_ORIG_LBUFFER
+        fi
+    fi
+
+    local step=$(( direction == "backward" ? -1 : 1 ))
+    local idx=$(( _HSEARCH_HISTNO + step ))
+    local max_hist=$HISTCMD
+
+    # If returning to the starting prompt line
+    if (( direction == "forward" && idx >= max_hist )); then
+        _HSEARCH_HISTNO=$max_hist
+        LBUFFER=$_HSEARCH_ORIG_LBUFFER
+        RBUFFER=$_HSEARCH_ORIG_RBUFFER
+        return
+    fi
+
+    # Scan history for matching command (ignoring leading env vars)
+    while (( idx >= 1 && idx < max_hist )); do
+        local entry=${history[$idx]}
+        local entry_cmd=$entry
+
+        if [[ $entry =~ $env_regex ]]; then
+            entry_cmd=$match[4]
+        fi
+
+        if [[ $entry_cmd == ${_HSEARCH_CMD}* ]]; then
+            _HSEARCH_HISTNO=$idx
+            LBUFFER="${_HSEARCH_ENV}${entry_cmd}"
+            RBUFFER=""
+            return
+        fi
+        (( idx += step ))
+    done
+}
+
+history-search-backward-ignore-env() { _history-search-ignore-env backward }
+history-search-forward-ignore-env()  { _history-search-ignore-env forward }
+
+zle -N history-search-backward-ignore-env
+zle -N history-search-forward-ignore-env
+
 # 2. Standard Navigation & Editing (Dynamic via terminfo)
 [[ -n "${terminfo[kdch1]}" ]] && bindkey "${terminfo[kdch1]}" delete-char                        # Delete
 [[ -n "${terminfo[khome]}" ]] && bindkey "${terminfo[khome]}" beginning-of-line                  # Home
 [[ -n "${terminfo[kend]}"  ]] && bindkey "${terminfo[kend]}"  end-of-line                        # End
-[[ -n "${terminfo[kpp]}"   ]] && bindkey "${terminfo[kpp]}"   history-beginning-search-backward  # Page Up
-[[ -n "${terminfo[knp]}"   ]] && bindkey "${terminfo[knp]}"   history-beginning-search-forward   # Page Down
+[[ -n "${terminfo[kpp]}"   ]] && bindkey "${terminfo[kpp]}"   history-search-backward-ignore-env # Page Up
+[[ -n "${terminfo[knp]}"   ]] && bindkey "${terminfo[knp]}"   history-search-forward-ignore-env  # Page Down
 
 
 # 3. Normal Arrows (ensure plain arrows move by character in application mode)
@@ -50,9 +108,9 @@ bindkey '^[[1;5D' backward-word  # Ctrl + Left Arrow
 bindkey '^[[5C'   forward-word   # Ctrl + Right Arrow (fallback)
 bindkey '^[[5D'   backward-word  # Ctrl + Left Arrow (fallback)
 
-# 4. Ctrl+P / Ctrl+N History Search (Already universal)
-bindkey '^p' up-line-or-search
-bindkey '^n' down-line-or-search
+# 4. Ctrl+P / Ctrl+N History Search
+bindkey '^p' history-search-backward-ignore-env
+bindkey '^n' history-search-forward-ignore-env
 
 # 1. History settings (required for good autosuggestions & substring search)
 HISTFILE=~/.zsh_history

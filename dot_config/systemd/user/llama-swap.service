@@ -8,6 +8,7 @@ Type=simple
 
 ExecStart=llama-swap \
     --config %h/.config/llama/llama-swap.yaml \
+    --watch-config \
     --listen 0.0.0.0:9931
 
 Restart=on-failure

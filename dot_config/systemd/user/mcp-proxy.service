@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=uvx mcp-proxy --named-server-config /home/user/.config/mcp-proxy/servers.json --port 8001 --allow-origin "*" --stateless
+ExecStart=uvx mcp-proxy --named-server-config /home/user/.config/llama/mcp.json --port 9930 --allow-origin "*" --stateless
 Restart=on-failure
 RestartSec=5
 

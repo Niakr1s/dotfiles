@@ -32,6 +32,9 @@
     },
     "comfy": {
       "command": "uvx",
+      "env": {
+        "PATH": "/home/user/.local/bin:/usr/local/bin:/usr/bin:/bin"
+      },
       "args": [
         "comfy-mcp"
       ]

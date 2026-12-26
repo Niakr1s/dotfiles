@@ -2,8 +2,13 @@
   "mcpServers": {
     "searxng": {
       "command": "npx",
-      "args": ["-y", "mcp-searxng"],
-      "env": { "SEARXNG_URL": "http://searxng.localhost" }
+      "args": [
+        "-y",
+        "mcp-searxng"
+      ],
+      "env": {
+        "SEARXNG_URL": "http://searxng.localhost"
+      }
     },
     "time": {
       "command": "uvx",
@@ -23,6 +28,12 @@
       "args": [
         "openzim-mcp",
         "/home/user/zim"
+      ]
+    },
+    "comfy": {
+      "command": "uvx",
+      "args": [
+        "comfy-mcp"
       ]
     }
   }

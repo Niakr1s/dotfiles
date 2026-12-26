@@ -1,36 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
-  "provider": {
-    "llama.cpp": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "llama.cpp (local)",
-      "options": {
-        "baseURL": "http://localhost:9931/v1",
-        "apiKey": "sk-no-key-required",
-        "timeout": false,
-      },
-      "models": {
-        "qwen-moe": {
-          "name": "qwen-moe",
-          "limit": {
-            "context": 250000,
-            "output": 64000,
-          }
-        },
-        "muse-glimmer": {
-          "name": "muse-glimmer",
-          "limit": {
-            "context": 777777,
-            "output": 64000,
-          }
-        },
-      }
-    }
-  },
+  "websearch": false,
   "mcp": {
     "searxng": {
       "type": "local",
+      "codemode": false,
       "command": [
         "npx",
         "-y",
@@ -64,7 +39,42 @@
       ]
     }
   },
+  "provider": {
+    "llama.cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama.cpp (local)",
+      "options": {
+        "baseURL": "http://localhost:9931/v1",
+        "apiKey": "sk-no-key-required",
+        "timeout": false,
+      },
+      "models": {
+        "qwen-moe": {
+          "name": "qwen-moe",
+          "limit": {
+            "context": 250000,
+            "output": 65536,
+          }
+        },
+        "muse-glimmer": {
+          "name": "muse-glimmer",
+          "limit": {
+            "context": 550000,
+            "output": 65536,
+          }
+        },
+        "lfm-small": {
+          "name": "lfm-small",
+          "limit": {
+            "context": 65536,
+            "output": 16384,
+          }
+        },
+      }
+    }
+  },
   "model": "llama.cpp/muse-glimmer",
+  "small_model": "llama.cpp/lfm-small",
   "agent": {
     "plan": {
       "model": "llama.cpp/muse-glimmer"
@@ -72,26 +82,53 @@
     "build": {
       "model": "llama.cpp/muse-glimmer"
     },
-    "ask": {
-      "model": "llama.cpp/muse-glimmer",
-      "description": "General-purpose Q&A assistant with web search and man/cat access",
+    "fast": {
+      "description": "Lightweight 1.7B model (64K context) for reading files, searching logs, and targeted SearXNG lookups. Best at extracting and summarizing facts—avoid complex reasoning tasks, give clear concrete prompts, and verify its conclusions.",
       "mode": "subagent",
-      "options": {
-        "reasoningEffort": "low"
-      },
-      "prompt": "You are a helpful, concise general-purpose assistant. Answer any question clearly using Markdown. Use available web search MCP tools for current events, movies, facts, or anything requiring up-to-date information. For local system questions, you may only use `man`, `cat`, `col`, `grep`, `head`, and `tail`.",
-      "permission": {
-        "edit": "deny",
-        "bash": {
-          "*": "deny",
-          "man *": "allow",
-          "cat *": "allow",
-          "col *": "allow",
-          "grep *": "allow",
-          "head *": "allow",
-          "tail *": "allow"
+      "model": "llama.cpp/lfm-small",
+      "temperature": 0.1,
+      "prompt": "Answer directly from your own knowledge for standard concepts, syntax, CLI usage, and general facts. Use the SearXNG search tool ONLY when the question requires current/recent information, live data, or specific facts you do not know. Limit yourself to a minimum amount of searches query per question.",
+      "steps": 6,
+      "permissions": [
+        {
+          "action": "execute",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "websearch",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
         }
-      }
+      ]
+    },
+    "ask": {
+      "description": "Pure text Q&A without any tools",
+      "mode": "subagent",
+      "model": "llama.cpp/lfm-small",
+      "temperature": 0.1,
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+      ]
     }
   }
 }

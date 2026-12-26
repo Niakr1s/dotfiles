@@ -72,10 +72,11 @@ luksMountUmount "3b5448d2-3780-4cee-8529-caec12d1055e" "hdd20"
 luksMountUmount "fabfb454-6de2-412d-8bc7-b56a849c77c7" "hdd24"
 
 ask() {
+  local -a ASK_CMD=(env OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode run --agent ask --title ask)
   if [ -t 0 ]; then
-    OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode run --agent ask "$*" | glow -
+    "${ASK_CMD[@]}" "$*" | glow -
   else
-    OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode run --agent ask "$*" <&0 | glow -
+    "${ASK_CMD[@]}" "$*" <&0 | glow -
   fi
 }
 

@@ -25,7 +25,6 @@ ExecStart=llama-server \
     --load-mode none \
     --parallel 1 \
     --flash-attn on \
-    --models-max 1 \
     --host 0.0.0.0 \
     --port ${PORT}
 

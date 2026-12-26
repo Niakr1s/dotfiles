@@ -55,7 +55,7 @@
           "modelInfoFormat": "models.dev",
           "cache": {
             "enabled": true,
-            "ttlSeconds": 86400
+            "ttlSeconds": 2592000
           }
         }
       }

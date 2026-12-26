@@ -6,40 +6,42 @@
   "default_agent": "plan",
   "websearch": false,
   "mcp": {
-    "searxng": {
-      "type": "local",
-      "codemode": false,
-      "command": [
-        "npx",
-        "-y",
-        "mcp-searxng"
-      ],
-      "environment": {
-        "SEARXNG_URL": "http://searxng.localhost"
+    "servers": {
+      "searxng": {
+        "type": "local",
+        "codemode": false,
+        "command": [
+          "npx",
+          "-y",
+          "mcp-searxng"
+        ],
+        "environment": {
+          "SEARXNG_URL": "http://searxng.localhost"
+        }
+      },
+      "time": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-server-time"
+        ]
+      },
+      "rand": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "mcp-rand"
+        ]
+      },
+      "zim": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "openzim-mcp",
+          "/home/user/zim"
+        ]
       }
-    },
-    "time": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "mcp-server-time"
-      ]
-    },
-    "rand": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "mcp-rand"
-      ]
-    },
-    "zim": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "openzim-mcp",
-        "/home/user/zim"
-      ]
     }
   },
   "providers": {
@@ -50,31 +52,41 @@
         "baseURL": "http://llama.localhost/v1",
         "modelsDiscovery": {
           "enabled": true,
+          "modelInfoFormat": "models.dev"
         }
       }
     }
   },
   "model": "llama/muse-glimmer",
-  "small_model": "llama/lfm-small",
-  "agent": {
+  "agents": {
     "plan": {
       "model": "llama/muse-glimmer"
     },
     "build": {
       "model": "llama/muse-glimmer"
     },
+    "title": {
+      "model": "llama/lfm-small"
+    },
+    "summary": {
+      "model": "llama/lfm-small"
+    },
     "ask": {
       "description": "Pure text Q&A without any tools",
-      "prompt": "Answer concisely using Markdown. Do not call any tools.",
+      "system": "Answer concisely using Markdown. Do not call any tools.",
       "mode": "subagent",
       "model": "llama/lfm-small",
-      "temperature": 0.1,
+      "request": {
+        "body": {
+          "temperature": 0.1
+        }
+      },
       "permissions": [
         {
           "action": "*",
           "resource": "*",
           "effect": "deny"
-        },
+        }
       ]
     }
   }

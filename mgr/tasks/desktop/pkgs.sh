@@ -25,6 +25,10 @@ GO_PKGS=(
 CARGO_PKGS=(
 )
 
+UV_PKGS=(
+  comfy-cli
+)
+
 AM_PKGS=(
 )
 
@@ -39,3 +43,4 @@ go_install "${GO_PKGS[@]}"
 cargo_install "${CARGO_PKGS[@]}"
 am_install "${AM_PKGS[@]}"
 asdf_install "${ASDF_PLUGINS[@]}"
+uv_install "${UV_PKGS[@]}"

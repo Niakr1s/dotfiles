@@ -9,7 +9,7 @@ proxy = "http://127.0.0.1:7897"            # e.g. "socks5://127.0.0.1:1080"   or
 [llm]
 # llama.cpp server (OpenAI-compatible endpoint); include the /v1 path
 base_url = "http://llama.localhost/v1"
-model = "gemma-half"
+model = "gemma0"
 temperature = 0.2
 max_tokens = 0             # 0 = unlimited (recommended; server generates until done)
 timeout_seconds = 180

@@ -90,7 +90,7 @@ models:
   # --- 4070 ---
   # ------------
 
-  "gemma-half":
+  "gemma0":
     ttl: 60 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
@@ -108,7 +108,7 @@ models:
       --top-k 64
       --repeat-penalty 1.1
 
-  "lfm-small":
+  "lfm0":
     ttl: 600 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
@@ -124,13 +124,13 @@ groups:
     swap: true
     exclusive: false
     members:
-      - "gemma-half"
+      - "gemma0"
 
   "gpu0-small":
     swap: true
     exclusive: false
     members:
-      - "lfm-small"
+      - "lfm0"
 
   "gpu1":
     swap: true

@@ -7,6 +7,7 @@ PKGS=(
   aur/nvidia-pstated
   llama-cpp ggml-cuda
   # chaotic-aur/apollo # sunshine alternative
+  aur/llama-swap-bin
 )
 
 PKGBUILDS=(

@@ -78,8 +78,6 @@ PKGS=(
   # nautilus -q
   android-udev gvfs-mtp # android auto mount
 
-  aur/apollo # sunshine alternative
-
   bubblewrap
   opencode
 

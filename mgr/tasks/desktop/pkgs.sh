@@ -6,6 +6,7 @@ set -o pipefail
 PKGS=(
   aur/nvidia-pstated
   llama-cpp ggml-cuda
+  aur/apollo # sunshine alternative
 )
 
 PKGBUILDS=(

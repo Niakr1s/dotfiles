@@ -26,8 +26,16 @@ macros:
     --ubatch-size 512
     --batch-size 2048
 
+  "32k": "32768"
+  "64k": "65536"
+  "128k": "131072"
+  "256k": "262144"
+
 models:
-  # --- Large Models (Swap exclusively among themselves) ---
+  # ---------------
+  # --- cmp50hx ---
+  # ---------------
+
   "qwen-moe":
     env:
       - "CUDA_VISIBLE_DEVICES=1"
@@ -36,7 +44,7 @@ models:
       --model /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
       --mmproj /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf
       --ple /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
-      --ctx-size 222222
+      --ctx-size 311111
       --spec-type draft-mtp
       --spec-draft-n-max 2
       --temp 1.0
@@ -46,21 +54,6 @@ models:
       --repeat-penalty 1.1
       --presence-penalty 0.0
 
-  "muse-glimmer":
-    env:
-      - "CUDA_VISIBLE_DEVICES=1"
-    cmd: |
-      ${llama-base}
-      --model /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf
-      --model-draft /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf
-      # --mmproj /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf
-      --ctx-size 600000
-      --spec-type draft-dflash
-      --spec-draft-n-max 16
-      --temp 1.0
-      --top-p 0.95
-      --top-k 64
-
   "gemma":
     env:
       - "CUDA_VISIBLE_DEVICES=1"
@@ -69,7 +62,7 @@ models:
       --model /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf
       --mmproj /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/mmproj-Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
       --model-draft /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/mtp-gemma-4-26B-A4B-it.gguf
-      --ctx-size 100000
+      --ctx-size 210000
       --spec-type draft-mtp
       --spec-draft-n-max 4
       --temp 0.6
@@ -78,7 +71,26 @@ models:
       --top-k 64
       --repeat-penalty 1.1
 
-  "gemma-small":
+  "muse-glimmer":
+    env:
+      - "CUDA_VISIBLE_DEVICES=1"
+    cmd: |
+      ${llama-base}
+      --model /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf
+      --model-draft /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf
+      # --mmproj /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf
+      --ctx-size 777777
+      --spec-type draft-dflash
+      --spec-draft-n-max 16
+      --temp 1.0
+      --top-p 0.95
+      --top-k 64
+
+  # ------------
+  # --- 4070 ---
+  # ------------
+
+  "gemma-half":
     ttl: 60 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
@@ -87,7 +99,7 @@ models:
       --model /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf
       --mmproj /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
       --model-draft /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/mtp-gemma-4-12B-it.gguf
-      --ctx-size 262144
+      --ctx-size ${128k}
       --spec-type draft-mtp
       --spec-draft-n-max 4
       --temp 0.6
@@ -97,18 +109,30 @@ models:
       --repeat-penalty 1.1
 
   "lfm-small":
+    ttl: 600 # seconds
     env:
-      - "CUDA_VISIBLE_DEVICES=1"
+      - "CUDA_VISIBLE_DEVICES=0"
     cmd: |
       ${llama-base}
       --model /home/user/models/LLM/AtomicChat/LFM3-1.7B-Uncensored-GGUF/LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf
-      --ctx-size 32768
+      --ctx-size ${32k}
       --temp 0.1
       --top-k 50
 
 groups:
-  # GPU 1 - Heavy: Only 1 runs at a time; switching does NOT unload gpu1-small or gpu0-always-on
-  "gpu1-heavy":
+  "gpu0":
+    swap: true
+    exclusive: false
+    members:
+      - "gemma-half"
+
+  "gpu0-small":
+    swap: true
+    exclusive: false
+    members:
+      - "lfm-small"
+
+  "gpu1":
     swap: true
     exclusive: false
     members:
@@ -116,25 +140,6 @@ groups:
       - "muse-glimmer"
       - "gemma"
 
-  # GPU 1 - Small: Only 1 runs at a time alongside the active heavy model on GPU 1
-  "gpu1-small":
-    swap: true
-    exclusive: false
-    persistent: true
-    members:
-      - "lfm-small"
-      # Add future GPU 1 small models here
-
-  # GPU 0 - Always On: Stays pinned on GPU 0 regardless of what happens on GPU 1
-  "gpu0-always-on":
-    swap: false
-    exclusive: false
-    persistent: true
-    members:
-      - "gemma-small"
-
 hooks:
   on_startup:
-    preload:
-      - "lfm-small"
-      - "qwen-moe"
+    preload: []

@@ -1,5 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "opencode-models-discovery@2.7.0"
+  ],
   "default_agent": "plan",
   "websearch": false,
   "mcp": {
@@ -39,67 +42,32 @@
       ]
     }
   },
-  "provider": {
-    "llama.cpp": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "llama.cpp (local)",
-      "options": {
-        "baseURL": "http://localhost:9931/v1",
-        "apiKey": "sk-no-key-required",
-        "timeout": false,
-      },
-      "models": {
-        "qwen-moe": {
-          "name": "qwen-moe",
-          "limit": {
-            "context": 222222,
-            "output": 65536,
-          }
-        },
-        "muse-glimmer": {
-          "name": "muse-glimmer",
-          "limit": {
-            "context": 600000,
-            "output": 65536,
-          }
-        },
-        "gemma": {
-          "name": "gemma",
-          "limit": {
-            "context": 100000,
-            "output": 65536,
-          }
-        },
-        "gemma-small": {
-          "name": "gemma-small",
-          "limit": {
-            "context": 262144,
-            "output": 65536,
-          }
-        },
-        "lfm-small": {
-          "name": "lfm-small",
-          "limit": {
-            "context": 32768,
-            "output": 8192,
-          }
-        },
+  "providers": {
+    "llama": {
+      "name": "llama",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://llama.localhost/v1",
+        "modelsDiscovery": {
+          "enabled": true,
+        }
       }
     }
   },
-  "model": "llama.cpp/muse-glimmer",
-  "small_model": "llama.cpp/lfm-small",
+  "model": "llama/muse-glimmer",
+  "small_model": "llama/lfm-small",
   "agent": {
     "plan": {
-      "model": "llama.cpp/muse-glimmer"
+      "model": "llama/muse-glimmer"
     },
     "build": {
-      "model": "llama.cpp/muse-glimmer"
+      "model": "llama/muse-glimmer"
     },
     "ask": {
       "description": "Pure text Q&A without any tools",
+      "prompt": "Answer concisely using Markdown. Do not call any tools.",
       "mode": "subagent",
-      "model": "llama.cpp/qwen-moe",
+      "model": "llama/lfm-small",
       "temperature": 0.1,
       "permissions": [
         {

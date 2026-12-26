@@ -44,7 +44,7 @@ models:
       --model /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
       --mmproj /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf
       --ple /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
-      --ctx-size 311111
+      --ctx-size 300000
       --spec-type draft-mtp
       --spec-draft-n-max 2
       --temp 1.0
@@ -142,4 +142,5 @@ groups:
 
 hooks:
   on_startup:
-    preload: []
+    preload:
+      - "qwen-moe"

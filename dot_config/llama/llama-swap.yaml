@@ -30,6 +30,7 @@ macros:
   "64k": "65536"
   "128k": "131072"
   "256k": "262144"
+  "512k": "524288"
 
 models:
   # ---------------
@@ -76,10 +77,12 @@ models:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
       ${llama-base}
-      --model /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf
-      --model-draft /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf
-      # --mmproj /home/user/models/LLM/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf
-      --ctx-size 777777
+      --model /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
+      --model-draft /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
+      # --mmproj
+      --cache-type-k f16
+      --cache-type-v f16
+      --ctx-size 220000
       --spec-type draft-dflash
       --spec-draft-n-max 16
       --temp 1.0

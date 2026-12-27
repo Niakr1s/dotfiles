@@ -158,10 +158,10 @@
       "description": "Pure text Q&A without any tools",
       "system": "Answer concisely using Markdown. Do not call any tools.",
       "mode": "subagent",
-      "model": "llama/gemma0",
+      "model": "llama/muse-glimmer",
       "request": {
         "body": {
-          "temperature": 0.1
+          "reasoning_effort": "low",
         }
       },
       "permissions": [

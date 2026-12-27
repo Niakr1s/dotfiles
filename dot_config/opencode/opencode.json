@@ -2,6 +2,13 @@
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
   "websearch": false,
+  "permissions": [
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
   "mcp": {
     "servers": {
       "searxng": {

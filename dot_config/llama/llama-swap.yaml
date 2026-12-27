@@ -73,7 +73,7 @@ models:
       --repeat-penalty 1.1
 
   "muse1":
-    # 30 t/s, but can increase to 60 t/s because of dflash
+    # 30-60 t/s
     env:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
@@ -81,12 +81,30 @@ models:
       --model /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
       --model-draft /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
       # --mmproj
-      --ctx-size 220000
+      --ctx-size 360000
+      -ctk q8_0
+      -ctv q8_0
       --spec-type draft-dflash
       --spec-draft-n-max 15
       --temp 1.0
       --top-p 0.95
       --top-k 64
+
+  # "muse1-bf16":
+  #   # 30-60 t/s
+  #   env:
+  #     - "CUDA_VISIBLE_DEVICES=1"
+  #   cmd: |
+  #     ${llama-base}
+  #     --model /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
+  #     --model-draft /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
+  #     # --mmproj
+  #     --ctx-size 220000
+  #     --spec-type draft-dflash
+  #     --spec-draft-n-max 15
+  #     --temp 1.0
+  #     --top-p 0.95
+  #     --top-k 64
 
   "lfm0":
     # 270 t/s

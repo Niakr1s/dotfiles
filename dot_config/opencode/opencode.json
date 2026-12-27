@@ -107,7 +107,7 @@
             ]
           },
           "limit": {
-            "context": 220000,
+            "context": 360000,
             "output": 32768
           }
         },

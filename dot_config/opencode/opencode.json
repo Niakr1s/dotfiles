@@ -1,8 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": [
-    "opencode-models-discovery@2.7.0"
-  ],
   "default_agent": "plan",
   "websearch": false,
   "mcp": {
@@ -44,18 +41,107 @@
       }
     }
   },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "llama",
+      "effect": "allow"
+    }
+  ],
   "providers": {
     "llama": {
-      "name": "llama",
+      "name": "llama-swap (Local)",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://llama.localhost/v1",
-        "modelsDiscovery": {
-          "enabled": true,
-          "modelInfoFormat": "models.dev",
-          "cache": {
-            "enabled": true,
-            "ttlSeconds": 2592000
+        "baseURL": "http://llama.localhost/v1"
+      },
+      "models": {
+        "qwen-moe": {
+          "name": "Qwen4 35B-A3B (GPU1)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 300000,
+            "output": 32768
+          }
+        },
+        "gemma": {
+          "name": "Gemma4 26B-A4B (GPU1)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 210000,
+            "output": 32768
+          }
+        },
+        "muse-glimmer": {
+          "name": "Muse-Glimmer 1.5 30B (GPU1)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 777777,
+            "output": 32768
+          }
+        },
+        "gemma0": {
+          "name": "Gemma4 12B (GPU0)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "lfm0": {
+          "name": "LFM3 1.7B (GPU0)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
           }
         }
       }

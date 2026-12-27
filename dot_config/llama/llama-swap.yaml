@@ -142,5 +142,4 @@ groups:
 
 hooks:
   on_startup:
-    preload:
-      - "qwen-moe"
+    preload: []

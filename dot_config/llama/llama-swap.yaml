@@ -55,7 +55,7 @@ models:
       --repeat-penalty 1.1
 
   "gemma0":
-    # 48 t/s
+    # 100 t/s
     ttl: 60 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
@@ -64,10 +64,10 @@ models:
       --model /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf
       --mmproj /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
       --chat-template-file /home/user/models/LLM/chat_template_gemma4.jinja
-      # --model-draft /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/mtp-gemma-4-12B-it.gguf
-      # --spec-type draft-mtp
-      # --spec-draft-n-max 4
-      --ctx-size ${128k}
+      --model-draft /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/mtp-gemma-4-12B-it.gguf
+      --spec-type draft-mtp
+      --spec-draft-n-max 4
+      --ctx-size 100000
       -ctk q8_0
       -ctv q8_0
       --temp 0.6

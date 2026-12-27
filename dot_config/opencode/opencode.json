@@ -147,14 +147,7 @@
       }
     }
   },
-  "model": "llama/muse-glimmer",
   "agents": {
-    "plan": {
-      "model": "llama/muse-glimmer"
-    },
-    "build": {
-      "model": "llama/muse-glimmer"
-    },
     "title": {
       "model": "llama/lfm-small"
     },

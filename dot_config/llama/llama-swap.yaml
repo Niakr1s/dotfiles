@@ -42,10 +42,10 @@ models:
       --model /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf
       --mmproj /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/mmproj-Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
       --chat-template-file /home/user/models/LLM/chat_template_gemma4.jinja
-      # --model-draft /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/mtp-gemma-4-26B-A4B-it.gguf
-      # --spec-type draft-mtp
-      # --spec-draft-n-max 4
-      --ctx-size 222222
+      --model-draft /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/mtp-gemma-4-26B-A4B-it.gguf
+      --spec-type draft-mtp
+      --spec-draft-n-max 4
+      --ctx-size 211111
       -ctk q8_0
       -ctv q8_0
       --temp 0.6

@@ -165,7 +165,7 @@
       "description": "Pure text Q&A without any tools",
       "system": "Answer concisely using Markdown. Do not call any tools.",
       "mode": "subagent",
-      "model": "llama/qwen-moe",
+      "model": "llama/gemma0",
       "request": {
         "body": {
           "temperature": 0.1

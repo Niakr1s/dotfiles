@@ -137,7 +137,6 @@ PKGS=(
   wine
   mangohud gamescope
   gamemode lib32-gamemode
-  chaotic-aur/vkbasalt
 
   # gui
   firefox

@@ -14,7 +14,6 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias vim='nvim'
 alias yay='paru'
-alias ki='kitten icat --fit both'
 
 PATHS=(
   "$HOME/.asdf/shims"
@@ -310,4 +309,63 @@ EOF
             echo "To apply to this file, run: fixtags -e $encoding -a \"$sample\""
         fi
     fi
+}
+
+
+ki() {
+  if [[ $# -eq 0 ]]; then
+    echo "Usage: ki <file_or_dir>..." >&2
+    return 1
+  fi
+
+  local target key
+  local -a files all_files
+
+  for target in "$@"; do
+    if [[ -d "$target" ]]; then
+      files=( "${target%/}"/*.{png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP,gif,GIF,bmp,BMP,avif,AVIF}(N) )
+      if (( ${#files} == 0 )); then
+        echo "No images found in: $target" >&2
+        continue
+      fi
+      all_files+=( "${files[@]}" )
+    elif [[ -f "$target" ]]; then
+      all_files+=( "$target" )
+    else
+      echo "Not found: $target" >&2
+    fi
+  done
+
+  local total=${#all_files}
+  (( total == 0 )) && return 1
+
+  # Single image: render inline and exit immediately
+  if (( total == 1 )); then
+    print -P "%F{cyan}[1/1] ${all_files[1]}%f"
+    kitten icat --fit both --align left "${all_files[1]}"
+    return 0
+  fi
+
+  local idx=1
+  while true; do
+    clear
+    print -P "%F{cyan}[$idx/$total] ${all_files[$idx]}%f"
+    kitten icat --fit both --align left "${all_files[$idx]}"
+
+    printf "[j] next  [k] prev  [q] quit: "
+    read -k 1 -s key
+    printf "\r\033[K"
+
+    case "$key" in
+      j|J|l|L|" "|$'\n'|$'\r')
+        (( idx < total )) && (( idx++ ))
+        ;;
+      k|K|h|H)
+        (( idx > 1 )) && (( idx-- ))
+        ;;
+      q|Q|$'\e')
+        break
+        ;;
+    esac
+  done
 }

@@ -61,7 +61,6 @@ install_cmp_tune_service() {
   echo "Installing cmp-tune-profile service"
 
   local profile="${1:-llm}"
-  local config_dir="$HOME/.config/cmp-tune"
   local bin_path="$HOME/bin/cmp-tune"
   local service_file="/etc/systemd/system/cmp-tune-profile.service"
   local service_config="/etc/cmp-tune.conf"
@@ -74,7 +73,6 @@ After=nvidia-persistenced.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-WorkingDirectory=${config_dir}
 ExecStart=${bin_path} apply ${profile}
 
 [Install]

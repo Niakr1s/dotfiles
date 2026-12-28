@@ -5,9 +5,9 @@ services:
       - "9931:8080"
     volumes:
       - /home/user/models:/home/user/models
-      - /home/user/.config/llama/llama-swap.yaml:/home/user/.config/llama/llama-swap.yaml
+      - ./llama-swap.yaml:/llama-swap.yaml
     environment:
-      LLAMA_SWAP_CONFIG: /home/user/.config/llama/llama-swap.yaml
+      LLAMA_SWAP_CONFIG: /llama-swap.yaml
       LLAMA_SWAP_LISTEN: 0.0.0.0:8080
       LLAMA_SWAP_WATCH_CONFIG: "true"
     deploy:

@@ -168,6 +168,20 @@ models:
       -t 2
       --port ${PORT}
 
+  whisper:
+    name: "Whisper Large v3 Turbo (Q8_0)"
+    checkEndpoint: /
+    ttl: 30 # seconds
+    env:
+      - "CUDA_VISIBLE_DEVICES=0"
+    cmd: |
+      whisper-server
+      --port ${PORT}
+      --host 127.0.0.1
+      -m /home/user/models/LLM/ggerganov/whisper.cpp/ggml-large-v3-turbo-q8_0.bin
+      --language auto
+      --inference-path /v1/audio/transcriptions
+
   illustrious-anime:
     name: "WAI Illustrious SDXL v1.7.0 (GPU0)"
     checkEndpoint: /v1/models
@@ -203,6 +217,7 @@ groups:
     members:
       - "lfm0"
       - "qwen3-tts"
+      - "whisper"
 
   "gpu1":
     swap: true

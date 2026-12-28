@@ -26,6 +26,13 @@ macros:
     --cache-ram 8192
     --ctx-checkpoints 8
 
+  "sd-base": >
+    sd-server
+    --listen-port ${PORT}
+    --attn-type off,diffusion=flash
+    --vae-tiling
+    --cors-origins http://llama.localhost
+
   "32k": "32768"
   "64k": "65536"
   "128k": "131072"
@@ -145,6 +152,8 @@ models:
 
   qwen3-tts:
     ttl: 30 # seconds
+    env:
+      - "CUDA_VISIBLE_DEVICES=0"
     cmd: >
       llama-server
       -m /home/user/models/LLM/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/Qwen3-TTS-12Hz-1.7B-Base-Q4_K_M.gguf
@@ -153,12 +162,34 @@ models:
       -t 2
       --port ${PORT}
 
+  illustrious-anime:
+    name: "WAI Illustrious SDXL v1.7.0"
+    checkEndpoint: /v1/models
+    ttl: 300
+    env:
+      - "CUDA_VISIBLE_DEVICES=0"
+    cmd: |
+      ${sd-base}
+      -m /home/user/models/checkpoints/Illustrious/anime/waiIllustriousSDXL_v170.safetensors
+
+  illustrious-realistic:
+    name: "Realism Illustrious v5.5 FP16"
+    checkEndpoint: /v1/models
+    ttl: 300
+    env:
+      - "CUDA_VISIBLE_DEVICES=0"
+    cmd: |
+      ${sd-base}
+      -m /home/user/models/checkpoints/Illustrious/realistic/realismIllustriousBy_v55FP16.safetensors
+
 groups:
   "gpu0":
     swap: true
     exclusive: false
     members:
       - "gemma0"
+      - "illustrious-realistic"
+      - "illustrious-anime"
 
   "gpu0-small":
     swap: true

@@ -72,6 +72,7 @@ PKGS=(
   jp2a
   chaotic-aur/joystickwake
   inotify-tools
+  wtype
 
   # needed to run this to make android phone appear in nautilus sidebar
   # systemctl --user restart gvfs-daemon gvfs-mtp-volume-monitor
@@ -139,6 +140,7 @@ PKGS=(
   gamemode lib32-gamemode
 
   # gui
+  pavucontrol
   firefox
   chromium
   gnome-disk-utility

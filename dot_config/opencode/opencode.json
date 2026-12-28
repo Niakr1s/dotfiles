@@ -100,7 +100,8 @@
           "capabilities": {
             "tools": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
@@ -116,7 +117,8 @@
           "capabilities": {
             "tools": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"

@@ -157,12 +157,38 @@
       "description": "Pure text Q&A without any tools",
       "system": "Answer concisely using Markdown. Do not call any tools.",
       "mode": "subagent",
-      "model": "llama/muse1",
+      "model": "llama/qwen1",
       "request": {
         "body": {
           "reasoning_effort": "low",
         }
       },
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "writer0": {
+      "description": "General prose writer for human-readable text: drafting, rewriting, enriching, and polishing. Returns only final text, no tool use",
+      "mode": "subagent",
+      "model": "llama/gemma0",
+      "system": "You are a writing specialist working with human-readable text.\n\nDepending on the task you receive, you may: draft original prose, rewrite or restructure existing text, enrich passages using supplied reference material (glossaries, character notes, lore), adjust tone and register for an audience, or condense/expand content.\n\nRules:\n- Follow the exact output form requested. Default to returning ONLY the final text — no explanations, commentary, or markdown scaffolding unless asked for.\n- When source material is provided (glossaries, notes, existing drafts), use its facts faithfully; never invent names, events, or details not present in it.\n- Match or preserve the voice, tense, and register of any sample text given.\n- Prefer clarity over flourish: vivid but readable prose for a general human audience.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "writer1": {
+      "description": "General prose writer for human-readable text: drafting, rewriting, enriching, and polishing. Returns only final text, no tool use",
+      "mode": "subagent",
+      "model": "llama/gemma1",
+      "system": "You are a writing specialist working with human-readable text.\n\nDepending on the task you receive, you may: draft original prose, rewrite or restructure existing text, enrich passages using supplied reference material (glossaries, character notes, lore), adjust tone and register for an audience, or condense/expand content.\n\nRules:\n- Follow the exact output form requested. Default to returning ONLY the final text — no explanations, commentary, or markdown scaffolding unless asked for.\n- When source material is provided (glossaries, notes, existing drafts), use its facts faithfully; never invent names, events, or details not present in it.\n- Match or preserve the voice, tense, and register of any sample text given.\n- Prefer clarity over flourish: vivid but readable prose for a general human audience.",
       "permissions": [
         {
           "action": "*",

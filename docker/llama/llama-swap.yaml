@@ -171,7 +171,7 @@ models:
   illustrious-anime:
     name: "WAI Illustrious SDXL v1.7.0 (GPU0)"
     checkEndpoint: /v1/models
-    ttl: 300
+    ttl: 30
     env:
       - "CUDA_VISIBLE_DEVICES=0"
     cmd: |
@@ -181,7 +181,7 @@ models:
   illustrious-realistic:
     name: "Realism Illustrious v5.5 (GPU0)"
     checkEndpoint: /v1/models
-    ttl: 300
+    ttl: 30
     env:
       - "CUDA_VISIBLE_DEVICES=0"
     cmd: |

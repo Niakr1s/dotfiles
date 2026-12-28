@@ -1,0 +1,19 @@
+services:
+  llama-swap:
+    image: ghcr.io/mostlygeek/llama-swap:unified-cuda13
+    ports:
+      - "9931:8080"
+    volumes:
+      - /home/user/models:/home/user/models
+      - /home/user/.config/llama/llama-swap.yaml:/home/user/.config/llama/llama-swap.yaml
+    environment:
+      LLAMA_SWAP_CONFIG: /home/user/.config/llama/llama-swap.yaml
+      LLAMA_SWAP_LISTEN: 0.0.0.0:8080
+      LLAMA_SWAP_WATCH_CONFIG: "true"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

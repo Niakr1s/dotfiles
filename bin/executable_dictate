@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PID_FILE="/tmp/dictate.pid"
+RAW_FILE="/tmp/dictate.raw"
+AUDIO_FILE="/tmp/dictate.wav"
+API_URL="http://llama.localhost/v1/audio/transcriptions"
+MODEL="whisper"
+
+if [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+    # 2nd press: stop raw capture and finalize WAV header
+    PID=$(cat "$PID_FILE")
+    kill -TERM "$PID" 2>/dev/null || true
+    wait "$PID" 2>/dev/null || true
+    rm -f "$PID_FILE"
+
+    if [[ ! -s "$RAW_FILE" ]]; then
+        notify-send -t 2000 "Dictation" "Empty recording"
+        rm -f "$RAW_FILE"
+        exit 0
+    fi
+
+    ffmpeg -y -hide_banner -loglevel error \
+        -f s16le -ar 16000 -ac 1 -i "$RAW_FILE" "$AUDIO_FILE"
+    rm -f "$RAW_FILE"
+
+    notify-send -t 1500 "Dictation" "Transcribing..."
+
+    RESPONSE=$(curl -sS -X POST "$API_URL" \
+        -F "model=$MODEL" \
+        -F "file=@$AUDIO_FILE" \
+        -F "response_format=json")
+
+    rm -f "$AUDIO_FILE"
+
+    TEXT=$(printf '%s' "$RESPONSE" | jq -r '.text // empty' 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' || true)
+
+    if [[ -n "$TEXT" ]]; then
+        printf '%s' "$TEXT" | wl-copy
+        echo "Transcribed: $TEXT"
+        notify-send -t 2000 "Dictation" "Transcribed: $TEXT"
+    else
+        notify-send -t 2000 "Dictation" "No speech detected"
+        echo "Raw response: $RESPONSE" >&2
+    fi
+else
+    # 1st press: record raw 16kHz mono PCM via pipewire-pulse
+    rm -f "$RAW_FILE" "$AUDIO_FILE"
+    parecord --raw --rate=16000 --channels=1 --format=s16le "$RAW_FILE" &
+    echo $! > "$PID_FILE"
+    notify-send -t 1500 "Dictation" "Listening..."
+    echo "Recording started... run 'dictate' again to transcribe."
+fi

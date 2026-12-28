@@ -133,7 +133,7 @@ models:
 
   "lfm0":
     # 270 t/s
-    ttl: 600 # seconds
+    ttl: 30 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
     cmd: |
@@ -142,6 +142,16 @@ models:
       --ctx-size ${32k}
       --temp 0.1
       --top-k 50
+
+  qwen3-tts:
+    ttl: 30 # seconds
+    cmd: >
+      llama-server
+      -m /home/user/models/LLM/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/Qwen3-TTS-12Hz-1.7B-Base-Q4_K_M.gguf
+      -mm /home/user/models/LLM/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf
+      -ngl 1
+      -t 2
+      --port ${PORT}
 
 groups:
   "gpu0":
@@ -155,6 +165,7 @@ groups:
     exclusive: false
     members:
       - "lfm0"
+      - "qwen3-tts"
 
   "gpu1":
     swap: true

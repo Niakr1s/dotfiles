@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MODEL="/home/user/models/LLM/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/Qwen3-TTS-12Hz-1.7B-Base-Q4_K_M.gguf"
-MMPROJ="/home/user/models/LLM/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf"
-VOICE="/home/user/.local/share/chezmoi/misc/qwen3-tts-voice.wav"
+TTS_URL="${TTS_URL:-http://llama.localhost/v1/audio/speech}"
+TTS_VOICE="${TTS_VOICE:-/home/user/models/LLM/qwen3-tts-voice.wav}"
+TTS_MODEL="${TTS_MODEL:-qwen3-tts}"
 
 TEXT="${*:-$([[ ! -t 0 ]] && cat || true)}"
 [[ -z "$TEXT" ]] && { echo "Usage: say \"text\" (or pipe via stdin)" >&2; exit 1; }
@@ -21,16 +21,25 @@ IDX=0
 while IFS= read -r line; do
   [[ -z "$line" ]] && continue
   IDX=$((IDX + 1))
+  REQ="$TMP_DIR/req_${IDX}.json"
   OUT="$TMP_DIR/chunk_${IDX}.wav"
 
-  llama-tts \
-    -m "$MODEL" \
-    -mm "$MMPROJ" \
-    --tts-speaker-file "$VOICE" \
-    -ngl 1 \
-    -t 2 \
-    -p "$line" \
-    --output "$OUT" >/dev/null 2>&1
+  python3 -c 'import base64, json, sys
+with open(sys.argv[3], "rb") as f:
+    b64 = base64.b64encode(f.read()).decode("ascii")
+with open(sys.argv[4], "w") as out:
+    json.dump({
+        "model": sys.argv[1],
+        "input": sys.argv[2],
+        "response_format": "wav",
+        "speaker_ref_b64": b64
+    }, out)
+' "$TTS_MODEL" "$line" "$TTS_VOICE" "$REQ"
+
+  curl -fsS -X POST "$TTS_URL" \
+    -H "Content-Type: application/json" \
+    --data-binary "@${REQ}" \
+    -o "$OUT"
 
   [[ -n "$PLAY_PID" ]] && wait "$PLAY_PID" 2>/dev/null || true
   pw-play "$OUT" &

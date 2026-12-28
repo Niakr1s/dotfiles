@@ -42,6 +42,7 @@ macros:
 models:
   "gemma1":
     # 85 t/s
+    name: "Gemma4-26B-A4B (GPU1)"
     env:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
@@ -63,6 +64,7 @@ models:
 
   "gemma0":
     # 100 t/s
+    name: "Gemma4-12B (GPU0)"
     ttl: 60 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
@@ -85,6 +87,7 @@ models:
 
   "muse1":
     # 30-60 t/s
+    name: "Muse-Glimmer-1.5-30B (GPU1)"
     env:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
@@ -103,6 +106,7 @@ models:
 
   "qwen1":
     # 60 t/s
+    name: "Qwen4-35B-A3B (GPU1)"
     env:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
@@ -140,6 +144,7 @@ models:
 
   "lfm0":
     # 270 t/s
+    name: "LFM3-1.7B (GPU0)"
     ttl: 30 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
@@ -151,6 +156,7 @@ models:
       --top-k 50
 
   qwen3-tts:
+    name: "Qwen3-TTS (GPU0)"
     ttl: 30 # seconds
     env:
       - "CUDA_VISIBLE_DEVICES=0"
@@ -163,7 +169,7 @@ models:
       --port ${PORT}
 
   illustrious-anime:
-    name: "WAI Illustrious SDXL v1.7.0"
+    name: "WAI Illustrious SDXL v1.7.0 (GPU0)"
     checkEndpoint: /v1/models
     ttl: 300
     env:
@@ -173,7 +179,7 @@ models:
       -m /home/user/models/checkpoints/Illustrious/anime/waiIllustriousSDXL_v170.safetensors
 
   illustrious-realistic:
-    name: "Realism Illustrious v5.5 FP16"
+    name: "Realism Illustrious v5.5 (GPU0)"
     checkEndpoint: /v1/models
     ttl: 300
     env:

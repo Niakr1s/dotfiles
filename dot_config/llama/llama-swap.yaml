@@ -94,6 +94,27 @@ models:
       --top-p 0.95
       --top-k 64
 
+  "qwen1":
+    # 60 t/s
+    env:
+      - "CUDA_VISIBLE_DEVICES=1"
+    cmd: |
+      ${llama-base}
+      --model /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
+      --mmproj /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf
+      --ple /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
+      --ctx-size 300000
+      -ctk q8_0
+      -ctv q8_0
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --temp 1.0
+      --min-p 0.00
+      --top-p 0.95
+      --top-k 20
+      --repeat-penalty 1.1
+      --presence-penalty 0.0
+
   # "muse1-bf16":
   #   # 30-60 t/s
   #   env:
@@ -141,25 +162,8 @@ groups:
     members:
       - "muse1"
       - "gemma1"
+      - "qwen1"
 
 hooks:
   on_startup:
     preload: []
-
-# "qwen1":
-#   env:
-#     - "CUDA_VISIBLE_DEVICES=1"
-#   cmd: |
-#     ${llama-base}
-#     --model /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
-#     --mmproj /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf
-#     --ple /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
-#     --ctx-size 300000
-#     --spec-type draft-mtp
-#     --spec-draft-n-max 2
-#     --temp 1.0
-#     --min-p 0.00
-#     --top-p 0.95
-#     --top-k 20
-#     --repeat-penalty 1.1
-#     --presence-penalty 0.0

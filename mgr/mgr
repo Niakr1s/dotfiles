@@ -10,6 +10,8 @@
 
 set -euo pipefail
 
+. "/home/user/.shrclib.sh"
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TASKS_DIR="$ROOT/tasks"
 PROFILES_DIR="$ROOT/profiles"
@@ -35,8 +37,11 @@ run_task() {
   [[ -f "$task_file" ]] || { echo "ERROR: unknown task '$name'" >&2; exit 1; }
   echo ""
   echo "==> running task: $name $*"
-  "$task_file" "$@"
-  [[ -f "$host_task_file" ]] && "$host_task_file" "$@"
+  (
+    source "$HOME/.shrclib.sh"
+    source "$task_file" "$@"
+    [[ -f "$host_task_file" ]] && source "$host_task_file" "$@"
+  )
 }
 
 run_profile() {

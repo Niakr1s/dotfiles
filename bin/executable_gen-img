@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+API_URL="${IMG_API_URL:-http://llama.localhost/v1/images/generations}"
+MODEL="${IMG_MODEL:-illustrious-anime}"
+
+PROMPT="${1:-}"
+OUT="${2:-/tmp/gen-$(date +%s).png}"
+SIZE="${3:-832x1216}"
+
+[[ -z "$PROMPT" ]] && { echo "Usage: gen-img \"prompt\" [output.png] [WIDTHxHEIGHT]" >&2; exit 1; }
+
+REQ=$(mktemp /tmp/gen-img-req.XXXXXX.json)
+RESP=$(mktemp /tmp/gen-img-resp.XXXXXX.json)
+trap 'rm -f "$REQ" "$RESP"' EXIT
+
+python3 -c 'import json, sys
+with open(sys.argv[4], "w") as f:
+    json.dump({
+        "model": sys.argv[1],
+        "prompt": sys.argv[2],
+        "size": sys.argv[3],
+        "n": 1,
+        "response_format": "b64_json"
+    }, f)
+' "$MODEL" "$PROMPT" "$SIZE" "$REQ"
+
+HTTP_CODE=$(curl -sS -w "%{http_code}" -X POST "$API_URL" \
+  -H "Content-Type: application/json" \
+  --data-binary "@${REQ}" \
+  -o "$RESP")
+
+if [[ "$HTTP_CODE" != "200" ]]; then
+  echo "Image API error ($HTTP_CODE):" >&2
+  cat "$RESP" >&2
+  exit 1
+fi
+
+python3 -c 'import base64, json, sys
+data = json.load(open(sys.argv[1]))
+b64 = data["data"][0]["b64_json"]
+with open(sys.argv[2], "wb") as f:
+    f.write(base64.b64decode(b64))
+print(sys.argv[2])
+' "$RESP" "$OUT"

@@ -2,8 +2,6 @@
 
 # Core package set shared by both machines (desktop & laptop).
 # Desktop-only heavy stuff lives in the other tasks (see profiles/).
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib.sh"
 
 set -o pipefail
 

@@ -5,9 +5,6 @@
 
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib.sh"
-
 PKGS=(
   nvidia-open
   nvidia-utils lib32-nvidia-utils

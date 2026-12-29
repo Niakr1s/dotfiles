@@ -1,6 +1,3 @@
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib.sh"
-
 systemd_enable_system_unit "sshd.service"
 
 # clean pacman and makepkg cache

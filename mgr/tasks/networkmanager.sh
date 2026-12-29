@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib.sh"
-
 nm_use_iwd() {
   echo "Configuring NetworkManager to use iwd..."
   sudo mkdir -p /etc/NetworkManager/conf.d

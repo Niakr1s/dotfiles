@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/../lib.sh"
-
 MAIN_LOCALE="en_US.UTF-8"
 TIME_LOCALE="en_GB.UTF-8"
 RU_LOCALE="ru_RU.UTF-8"

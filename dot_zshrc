@@ -1,4 +1,4 @@
-. ~/.shrc
+. "$HOME/.shrc.sh"
 
 
 if [ -f /usr/share/git/git-prompt.sh ]; then

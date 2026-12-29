@@ -5,6 +5,8 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
+. "$HOME/.shrclib.sh"
+
 HOST_SHRC="$HOME/.shrc.d/$(uname -n).sh"
 if [[ -f "$HOST_SHRC" ]]; then
   . "$HOST_SHRC"

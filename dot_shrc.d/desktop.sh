@@ -38,6 +38,33 @@ backup-home() {
   _borg_compact "$repo"
 }
 
+backup-docker() {
+  local repo="$HOME/drives/hdd1/borg/docker"
+
+  DIRS=(
+    "/var/lib/docker/volumes"
+  )
+
+  echo "Preparing to backup docker dirs: ${DIRS[*]}"
+  echo "The docker service will be stopped NOW!"
+  confirm || return 1
+
+  sudo systemctl stop docker.service || true
+
+  echo "Creating backup..."
+  sudo borg create \
+    --progress \
+    --stats \
+    --compression zstd,3 \
+    "$repo::{now}" \
+    "${DIRS[@]}" ||
+    return 1
+
+  sudo systemctl start docker.service || true
+
+  _borg_compact "$repo"
+}
+
 backup-models() {
   rsync \
     -avP \

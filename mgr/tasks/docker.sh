@@ -25,11 +25,12 @@ ensure_btrfs_subvolume() {
   # 3. Create the new subvolume
   log_info "Creating Btrfs subvolume at $target_dir"
   sudo btrfs subvolume create "$target_dir"
+
+  sudo systemctl restart containerd.service docker.service
 }
 
 start_docker_services() {
   sudo systemctl enable --now docker.service
-  sudo systemctl restart containerd.service docker.service
 }
 
 PKGS=(

@@ -20,12 +20,18 @@
   },
   "executables": {
     "Battle.net.exe": "battlenet",
-    "Battle.net Launcher.exe": "battlenet"
+    "Battle.net Launcher.exe": "battlenet",
+    "L2.exe": "l2"
   },
   "profiles": {
     "battlenet": {
       "env": {
         "WINEPREFIX": "~/prefixes/battlenet"
+      }
+    },
+    "l2": {
+      "env": {
+        "PROTON_ENABLE_WAYLAND": "0"
       }
     }
   }

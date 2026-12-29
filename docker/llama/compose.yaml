@@ -4,8 +4,8 @@ services:
     ports:
       - "9931:8080"
     volumes:
-      - /home/user/models:/home/user/models
-      - ./llama-swap.yaml:/llama-swap.yaml
+      - /home/user/models:/home/user/models:ro
+      - ./llama-swap.yaml:/llama-swap.yaml:ro
     environment:
       LLAMA_SWAP_CONFIG: /llama-swap.yaml
       LLAMA_SWAP_LISTEN: 0.0.0.0:8080

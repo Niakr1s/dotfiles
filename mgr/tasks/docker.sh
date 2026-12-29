@@ -31,7 +31,7 @@ ensure_btrfs_subvolume() {
 }
 
 start_docker_services() {
-  sudo systemctl start containerd.service docker.socket docker.service
+  sudo systemctl enable --now containerd.service docker.socket docker.service
   sudo systemctl restart containerd.service docker.service
 }
 

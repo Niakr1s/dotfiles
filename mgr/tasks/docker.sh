@@ -35,7 +35,14 @@ start_docker_services() {
   sudo systemctl restart containerd.service docker.service
 }
 
-pkg_install docker docker-compose lazydocker
+PKGS=(
+  docker
+  docker-compose
+  lazydocker
+  docker-buildx
+)
+
+pkg_install "${PKGS[@]}"
 
 ensure_btrfs_subvolume "/var/lib/docker"
 ensure_btrfs_subvolume "/var/lib/containerd"

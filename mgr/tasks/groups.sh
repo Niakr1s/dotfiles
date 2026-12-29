@@ -18,6 +18,7 @@ GROUPS_TO_ADD=(
   input
   audio
   wheel
+  docker
 )
 
 # Make sure we're not running as root (sanity check)

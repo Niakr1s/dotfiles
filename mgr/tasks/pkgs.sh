@@ -213,10 +213,12 @@ UV_PKGS=(
 )
 
 function post_install() {
-  # change shell to zsh
+  log_info "Changing shell to zsh..."
   sudo chsh -s /bin/zsh "$USER"
-  # install python versions
+
+  log_info "Installing python 3.13..."
   uv python install 3.13
+  log_info "Installing python 3.14..."
   uv python install 3.14
 }
 

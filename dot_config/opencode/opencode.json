@@ -142,7 +142,7 @@
       "description": "Pure text Q&A without any tools",
       "system": "Answer concisely using Markdown. Do not call any tools.",
       "mode": "subagent",
-      "model": "llama/qwen1",
+      "model": "llama/gemma0",
       "request": {
         "body": {
           "reasoning_effort": "low",

@@ -99,26 +99,6 @@ macros:
     --repeat-penalty 1.1
 
 models:
-  "gemma1":
-    # 85 t/s
-    name: "Gemma4-26B-A4B (GPU1)"
-    env:
-      - "CUDA_VISIBLE_DEVICES=1"
-    cmd: |
-      ${llama-base}
-      ${gemma4-26B}
-      --chat-template-file /home/user/models/LLM/chat_template_gemma4.jinja
-
-  "gemma1u":
-    # 85 t/s
-    name: "Gemma4-26B-A4B Uncensored (GPU1)"
-    env:
-      - "CUDA_VISIBLE_DEVICES=1"
-    cmd: |
-      ${llama-base}
-      ${gemma4-26B}
-      --chat-template-file /home/user/models/LLM/chat_template_gemma4_uncensored.jinja
-
   "gemma0":
     # 100 t/s
     name: "Gemma4-12B (GPU0)"
@@ -139,7 +119,27 @@ models:
     cmd: |
       ${llama-base}
       ${gemma4-12B}
-      --chat-template-file /home/user/models/LLM/chat_template_gemma4_uncensored.jinja
+      --chat-template-file /home/user/models/LLM/chat_template_gemma4u.jinja
+
+  "gemma1":
+    # 85 t/s
+    name: "Gemma4-26B-A4B (GPU1)"
+    env:
+      - "CUDA_VISIBLE_DEVICES=1"
+    cmd: |
+      ${llama-base}
+      ${gemma4-26B}
+      --chat-template-file /home/user/models/LLM/chat_template_gemma4.jinja
+
+  "gemma1u":
+    # 85 t/s
+    name: "Gemma4-26B-A4B Uncensored (GPU1)"
+    env:
+      - "CUDA_VISIBLE_DEVICES=1"
+    cmd: |
+      ${llama-base}
+      ${gemma4-26B}
+      --chat-template-file /home/user/models/LLM/chat_template_gemma4u.jinja
 
   "muse1":
     # 30-60 t/s

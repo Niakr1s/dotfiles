@@ -112,23 +112,6 @@
             "output": 32768
           }
         },
-        "qwen1": {
-          "name": "Qwen 4 35B-A3B (GPU1)",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 300000,
-            "output": 32768
-          }
-        },
         "lfm0": {
           "name": "LFM3 1.7B (GPU0)",
           "capabilities": {

@@ -160,7 +160,7 @@ models:
       ${muse-15}
       --lora-scaled /home/user/models/LLM/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/Muse-Glimmer-1.5-30B-Uncensored-LoRA.gguf:1.1
 
-  "lfm0":
+  "lfm0u":
     # 270 t/s
     name: "LFM3-1.7B (GPU0)"
     ttl: 30 # seconds
@@ -225,7 +225,7 @@ groups:
     swap: true
     exclusive: false
     members:
-      - "lfm0"
+      - "lfm0u"
       - "qwen3-tts"
       - "whisper"
 

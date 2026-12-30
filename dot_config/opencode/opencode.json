@@ -112,7 +112,7 @@
             "output": 32768
           }
         },
-        "lfm0": {
+        "lfm0u": {
           "name": "LFM3 1.7B (GPU0)",
           "capabilities": {
             "tools": true,
@@ -133,10 +133,10 @@
   },
   "agents": {
     "title": {
-      "model": "llama/lfm0"
+      "model": "llama/lfm0u"
     },
     "summary": {
-      "model": "llama/lfm0"
+      "model": "llama/lfm0u"
     },
     "ask": {
       "description": "Pure text Q&A without any tools",

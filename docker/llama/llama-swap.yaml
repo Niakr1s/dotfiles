@@ -39,6 +39,65 @@ macros:
   "256k": "262144"
   "512k": "524288"
 
+  "muse-15": >
+    --model /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
+    --model-draft /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
+    --mmproj /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf
+    --ctx-size 350000
+    -ctk q8_0
+    -ctv q8_0
+    --spec-type draft-dflash
+    --spec-draft-n-max 15
+    --temp 1.0
+    --top-p 0.95
+    --top-k 64
+
+  "qwen4": >
+    --model /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
+    --mmproj /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf
+    --ple /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
+    --ctx-size 300000
+    -ctk q8_0
+    -ctv q8_0
+    --spec-type draft-mtp
+    --spec-draft-n-max 3
+    --temp 1.0
+    --min-p 0.00
+    --top-p 0.95
+    --top-k 20
+    --repeat-penalty 1.1
+    --presence-penalty 0.0
+
+  "gemma4-26B": >
+    --model /home/user/models/LLM/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
+    --mmproj /home/user/models/LLM/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
+    --model-draft /home/user/models/LLM/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
+    --spec-type draft-mtp
+    --spec-draft-n-max 4
+    --ctx-size ${256k}
+    -ctk f16
+    -ctv f16
+    --temp 0.6
+    --min-p 0.05
+    --top-p 0.90
+    --top-k 64
+    --repeat-penalty 1.1
+
+  "gemma4-12B": >
+    --model /home/user/models/LLM/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
+    --mmproj /home/user/models/LLM/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
+    --model-draft /home/user/models/LLM/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
+    --spec-type draft-mtp
+    --spec-draft-n-max 4
+    --ctx-size 100000
+    -ctk q8_0
+    -ctv q8_0
+    --temp 0.6
+    --min-p 0.05
+    --top-p 0.90
+    --top-k 64
+    --repeat-penalty 1.1
+
 models:
   "gemma1":
     # 85 t/s
@@ -47,20 +106,18 @@ models:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
       ${llama-base}
-      --model /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf
-      --mmproj /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/mmproj-Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
+      ${gemma4-26B}
       --chat-template-file /home/user/models/LLM/chat_template_gemma4.jinja
-      --model-draft /home/user/models/LLM/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP/mtp-gemma-4-26B-A4B-it.gguf
-      --spec-type draft-mtp
-      --spec-draft-n-max 4
-      --ctx-size 211111
-      -ctk q8_0
-      -ctv q8_0
-      --temp 0.6
-      --min-p 0.05
-      --top-p 0.90
-      --top-k 64
-      --repeat-penalty 1.1
+
+  "gemma1u":
+    # 85 t/s
+    name: "Gemma4-26B-A4B Uncensored (GPU1)"
+    env:
+      - "CUDA_VISIBLE_DEVICES=1"
+    cmd: |
+      ${llama-base}
+      ${gemma4-26B}
+      --chat-template-file /home/user/models/LLM/chat_template_gemma4_uncensored.jinja
 
   "gemma0":
     # 100 t/s
@@ -70,20 +127,19 @@ models:
       - "CUDA_VISIBLE_DEVICES=0"
     cmd: |
       ${llama-base}
-      --model /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf
-      --mmproj /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
+      ${gemma4-12B}
       --chat-template-file /home/user/models/LLM/chat_template_gemma4.jinja
-      --model-draft /home/user/models/LLM/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced/mtp-gemma-4-12B-it.gguf
-      --spec-type draft-mtp
-      --spec-draft-n-max 4
-      --ctx-size 100000
-      -ctk q8_0
-      -ctv q8_0
-      --temp 0.6
-      --min-p 0.05
-      --top-p 0.90
-      --top-k 64
-      --repeat-penalty 1.1
+
+  "gemma0u":
+    # 100 t/s
+    name: "Gemma4-12B Uncensored (GPU0)"
+    ttl: 60 # seconds
+    env:
+      - "CUDA_VISIBLE_DEVICES=0"
+    cmd: |
+      ${llama-base}
+      ${gemma4-12B}
+      --chat-template-file /home/user/models/LLM/chat_template_gemma4_uncensored.jinja
 
   "muse1":
     # 30-60 t/s
@@ -92,55 +148,17 @@ models:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
       ${llama-base}
-      --model /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
-      --model-draft /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
-      --mmproj /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf
-      --ctx-size 350000
-      -ctk q8_0
-      -ctv q8_0
-      --spec-type draft-dflash
-      --spec-draft-n-max 15
-      --temp 1.0
-      --top-p 0.95
-      --top-k 64
+      ${muse-15}
 
-  "qwen1":
-    # 60 t/s
-    name: "Qwen4-35B-A3B (GPU1)"
+  "muse1u":
+    # 30-60 t/s
+    name: "Muse-Glimmer-1.5-30B Uncensored (GPU1)"
     env:
       - "CUDA_VISIBLE_DEVICES=1"
     cmd: |
       ${llama-base}
-      --model /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf
-      --mmproj /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf
-      --ple /home/user/models/LLM/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
-      --ctx-size 300000
-      -ctk q8_0
-      -ctv q8_0
-      --spec-type draft-mtp
-      --spec-draft-n-max 3
-      --temp 1.0
-      --min-p 0.00
-      --top-p 0.95
-      --top-k 20
-      --repeat-penalty 1.1
-      --presence-penalty 0.0
-
-  # "muse1-bf16":
-  #   # 30-60 t/s
-  #   env:
-  #     - "CUDA_VISIBLE_DEVICES=1"
-  #   cmd: |
-  #     ${llama-base}
-  #     --model /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
-  #     --model-draft /home/user/models/LLM/unsloth/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
-  #     # --mmproj
-  #     --ctx-size 220000
-  #     --spec-type draft-dflash
-  #     --spec-draft-n-max 15
-  #     --temp 1.0
-  #     --top-p 0.95
-  #     --top-k 64
+      ${muse-15}
+      --lora-scaled /home/user/models/LLM/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/Muse-Glimmer-1.5-30B-Uncensored-LoRA.gguf:1.1
 
   "lfm0":
     # 270 t/s
@@ -203,14 +221,6 @@ models:
       -m /home/user/models/checkpoints/Illustrious/realistic/realismIllustriousBy_v55FP16.safetensors
 
 groups:
-  "gpu0":
-    swap: true
-    exclusive: false
-    members:
-      - "gemma0"
-      - "illustrious-realistic"
-      - "illustrious-anime"
-
   "gpu0-small":
     swap: true
     exclusive: false
@@ -219,13 +229,23 @@ groups:
       - "qwen3-tts"
       - "whisper"
 
+  "gpu0":
+    swap: true
+    exclusive: false
+    members:
+      - "gemma0"
+      - "gemma0u"
+      - "illustrious-realistic"
+      - "illustrious-anime"
+
   "gpu1":
     swap: true
     exclusive: false
     members:
-      - "muse1"
       - "gemma1"
-      - "qwen1"
+      - "gemma1u"
+      - "muse1"
+      - "muse1u"
 
 hooks:
   on_startup:

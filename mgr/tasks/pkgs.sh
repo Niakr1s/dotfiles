@@ -100,7 +100,7 @@ PKGS=(
 
   # prog
   chaotic-aur/asdf-vm
-  rust
+  rustup
   go
   npm
   ruby

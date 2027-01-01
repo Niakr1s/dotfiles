@@ -97,6 +97,7 @@ PKGS=(
   python-pyudev
   python-huggingface-hub
   python-mutagen # mid3iconv
+  python-nvidia-ml-py
 
   # prog
   chaotic-aur/asdf-vm

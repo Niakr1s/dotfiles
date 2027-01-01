@@ -68,7 +68,8 @@ After=nvidia-persistenced.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=${bin_path} -g "CMP 50HX" -p 225 -c 225 -m 1250 --max-clock 1950
+ExecStart=${bin_path} -g "CMP 50HX" -c 225 -m 1250 --max-clock 1950
+ExecStart=${bin_path} -g "RTX 4070" -c 150 -m 4000 --max-clock 2750
 
 [Install]
 WantedBy=multi-user.target

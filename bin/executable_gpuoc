@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+
+import argparse
+import sys
+import pynvml
+
+
+def get_gpu_handle(target: str):
+    """Find GPU handle by index or partial device name."""
+    count = pynvml.nvmlDeviceGetCount()
+    if target.isdigit():
+        idx = int(target)
+        if 0 <= idx < count:
+            return pynvml.nvmlDeviceGetHandleByIndex(idx)
+    else:
+        for i in range(count):
+            h = pynvml.nvmlDeviceGetHandleByIndex(i)
+            if target.lower() in pynvml.nvmlDeviceGetName(h).lower():
+                return h
+    raise RuntimeError(f"GPU '{target}' not found")
+
+
+def get_clock_bounds(handle) -> tuple[int, int]:
+    """Query hardware min and max supported core clocks via NVML."""
+    mem_clocks = pynvml.nvmlDeviceGetSupportedMemoryClocks(handle)
+    core_clocks = pynvml.nvmlDeviceGetSupportedGraphicsClocks(handle, mem_clocks[0])
+    return min(core_clocks), max(core_clocks)
+
+
+def print_status(handle):
+    """Print current clocks, offsets, and power usage/limit."""
+    name = pynvml.nvmlDeviceGetName(handle)
+    core_clk = pynvml.nvmlDeviceGetClockInfo(handle, pynvml.NVML_CLOCK_GRAPHICS)
+    mem_clk = pynvml.nvmlDeviceGetClockInfo(handle, pynvml.NVML_CLOCK_MEM)
+    pwr_draw = pynvml.nvmlDeviceGetPowerUsage(handle) // 1000
+    pwr_limit = pynvml.nvmlDeviceGetPowerManagementLimit(handle) // 1000
+    core_off = pynvml.nvmlDeviceGetGpcClkVfOffset(handle)
+    mem_off = pynvml.nvmlDeviceGetMemClkVfOffset(handle)
+
+    print(f"[{name}]")
+    print(f"  clocks  : core {core_clk} MHz, memory {mem_clk} MHz")
+    print(f"  offsets : core {core_off:+d} MHz, memory {mem_off:+d} MHz")
+    print(f"  power   : {pwr_draw} / {pwr_limit} W")
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Minimal NVIDIA GPU tuning utility via NVML"
+    )
+    parser.add_argument(
+        "-g",
+        "--gpu",
+        required=True,
+        help="GPU index or partial name (e.g. 1 or 'CMP 50HX')",
+    )
+    parser.add_argument("-p", "--power", type=int, help="Power limit in Watts")
+    parser.add_argument("-c", "--core", type=int, help="Core clock offset in MHz")
+    parser.add_argument("-m", "--mem", type=int, help="Memory clock offset in MHz")
+    parser.add_argument(
+        "--min-clock",
+        type=int,
+        help="Minimum locked core clock in MHz (default: hardware min)",
+    )
+    parser.add_argument(
+        "--max-clock",
+        type=int,
+        help="Maximum locked core clock in MHz (default: hardware max)",
+    )
+    parser.add_argument(
+        "-s",
+        "--status",
+        action="store_true",
+        help="Show current GPU clocks, offsets, and power",
+    )
+    parser.add_argument(
+        "--reset", action="store_true", help="Reset offsets to 0 and unlock clocks"
+    )
+
+    args = parser.parse_args()
+
+    pynvml.nvmlInit()
+    try:
+        handle = get_gpu_handle(args.gpu)
+        name = pynvml.nvmlDeviceGetName(handle)
+
+        if args.status:
+            print_status(handle)
+            return
+
+        pynvml.nvmlDeviceSetPersistenceMode(handle, pynvml.NVML_FEATURE_ENABLED)
+
+        if args.reset:
+            pynvml.nvmlDeviceSetGpcClkVfOffset(handle, 0)
+            pynvml.nvmlDeviceSetMemClkVfOffset(handle, 0)
+            pynvml.nvmlDeviceResetGpuLockedClocks(handle)
+            print(f"[{name}] Settings reset")
+            return
+
+        if args.power is not None:
+            pynvml.nvmlDeviceSetPowerManagementLimit(handle, args.power * 1000)
+        if args.core is not None:
+            pynvml.nvmlDeviceSetGpcClkVfOffset(handle, args.core)
+        if args.mem is not None:
+            pynvml.nvmlDeviceSetMemClkVfOffset(handle, args.mem)
+        if args.min_clock is not None or args.max_clock is not None:
+            hw_min, hw_max = get_clock_bounds(handle)
+            min_clk = args.min_clock if args.min_clock is not None else hw_min
+            max_clk = args.max_clock if args.max_clock is not None else hw_max
+            pynvml.nvmlDeviceSetGpuLockedClocks(handle, min_clk, max_clk)
+
+        print(f"[{name}] Settings applied")
+    except (pynvml.NVMLError, RuntimeError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
+    finally:
+        pynvml.nvmlShutdown()
+
+
+if __name__ == "__main__":
+    main()

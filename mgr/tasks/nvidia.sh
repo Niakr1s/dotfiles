@@ -54,13 +54,11 @@ EOF
   log_info "To enable nvidia-pstated service run: 'sudo systemctl enable --now nvidia-pstated@1.service', where the number after @1 corresponds for needed GPU number from nvidia-smi"
 }
 
-install_cmp_tune_service() {
-  echo "Installing cmp-tune-profile service"
+install_gpuoc_service() {
+  echo "Installing gpuoc service"
 
-  local profile="${1:-llm}"
-  local bin_path="$HOME/bin/cmp-tune"
-  local service_file="/etc/systemd/system/cmp-tune-profile.service"
-  local service_config="/etc/cmp-tune.conf"
+  local bin_path="$HOME/bin/gpuoc"
+  local service_file="/etc/systemd/system/gpuoc.service"
 
   sudo tee "$service_file" >/dev/null <<EOF
 [Unit]
@@ -70,44 +68,14 @@ After=nvidia-persistenced.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=${bin_path} apply ${profile}
+ExecStart=${bin_path} -g "CMP 50HX" -p 225 -c 225 -m 1250 --max-clock 1950
 
 [Install]
 WantedBy=multi-user.target
-EOF
-
-  sudo tee "$service_config" >/dev/null <<EOF
-# Card defaults: full power limit, no offsets, no clock lock.
-[stock]
-
-# Measured good on CMP 50HX: ~170 W with the curve shifted up and memory
-# overclocked, held at 2100 MHz.
-[efficient]
-power_w = 170
-core_offset = 225
-mem_offset = 1000
-clock_max = 2100
-
-# Same tuning, lower ceiling for a cooler and quieter card.
-[quiet]
-power_w = 130
-core_offset = 225
-clock_max = 1500
-
-# Full power limit, no clock lock, curve left alone.
-[max]
-power_w = 225
-
-# Sweet spot for llm generation
-[llm]
-power_w = 225
-core_offset = 225
-mem_offset = 1250
-clock_max = 1950
 EOF
 
   sudo systemctl daemon-reload
 }
 
 container_toolkit_install
-install_cmp_tune_service llm
+install_gpuoc_service

@@ -211,6 +211,7 @@ CARGO_PKGS=(
 
 UV_PKGS=(
   "git+https://github.com/Niakr1s/tgdigest"
+  "dictz"
 )
 
 function post_install() {
